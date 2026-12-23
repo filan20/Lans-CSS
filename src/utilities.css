@@ -1,0 +1,67 @@
+@layer utilities {
+  /* Display & Flex */
+  .flex { display: flex; }
+  .inline-flex { display: inline-flex; }
+  .items-center { align-items: center; }
+  .items-start { align-items: flex-start; }
+  .justify-between { justify-content: space-between; }
+  .justify-end { justify-content: flex-end; }
+  .flex-wrap { flex-wrap: wrap; }
+  .flex-1 { flex: 1 1 0%; }
+
+  /* Gap */
+  .gap-1 { gap: var(--lans-space-1); }
+  .gap-2 { gap: var(--lans-space-2); }
+  .gap-3 { gap: var(--lans-space-3); }
+  .gap-4 { gap: var(--lans-space-4); }
+  .gap-5 { gap: var(--lans-space-5); }
+  .gap-6 { gap: var(--lans-space-6); }
+
+  /* Spacing helpers */
+  .mt-2 { margin-top: var(--lans-space-2); }
+  .mt-4 { margin-top: var(--lans-space-4); }
+  .mt-6 { margin-top: var(--lans-space-6); }
+  .mb-2 { margin-bottom: var(--lans-space-2); }
+  .mb-4 { margin-bottom: var(--lans-space-4); }
+  .mb-6 { margin-bottom: var(--lans-space-6); }
+  .ml-auto { margin-left: auto; }
+
+  /* Sizing */
+  .w-full { width: 100%; }
+
+  /* Typography */
+  .text-xs { font-size: var(--lans-text-xs); }
+  .text-sm { font-size: var(--lans-text-sm); }
+  .text-lg { font-size: var(--lans-text-lg); }
+  .text-muted { color: var(--lans-text-muted); }
+  .text-subtle { color: var(--lans-text-subtle); }
+  .text-primary { color: var(--lans-primary-text); }
+  .text-success { color: var(--lans-success-text); }
+  .text-warning { color: var(--lans-warning-text); }
+  .text-danger { color: var(--lans-danger-text); }
+  .text-right { text-align: right; }
+  .text-center { text-align: center; }
+  .font-medium { font-weight: 500; }
+  .font-semibold { font-weight: 600; }
+  .font-bold { font-weight: 700; }
+  .font-mono { font-family: var(--lans-font-mono); }
+
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Accessibility */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

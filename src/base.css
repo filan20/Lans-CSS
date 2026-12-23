@@ -1,0 +1,70 @@
+@layer base {
+  body {
+    font-family: var(--lans-font-sans);
+    font-size: var(--lans-text-md);
+    color: var(--lans-text);
+    background-color: var(--lans-bg);
+    transition: background-color var(--lans-transition), color var(--lans-transition);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--lans-text);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  h1 {
+    font-size: var(--lans-text-2xl);
+  }
+
+  h2 {
+    font-size: var(--lans-text-xl);
+  }
+
+  h3 {
+    font-size: var(--lans-text-lg);
+  }
+
+  h4 {
+    font-size: var(--lans-text-md);
+  }
+
+  small {
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: var(--lans-font-mono);
+    font-size: 0.875em;
+  }
+
+  :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: var(--lans-radius-sm);
+    background-color: var(--lans-surface-subtle);
+    color: var(--lans-primary-text);
+    border: 1px solid var(--lans-border);
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--lans-border);
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--lans-ring);
+  }
+
+  ::selection {
+    background-color: var(--lans-primary-soft);
+    color: var(--lans-primary-text);
+  }
+}

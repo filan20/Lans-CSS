@@ -1,0 +1,120 @@
+@layer components {
+  /* ==========================================================================
+     Responsive Data Tables & Pagination
+     ========================================================================== */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--lans-border);
+    border-radius: var(--lans-radius-lg);
+    background-color: var(--lans-surface);
+  }
+
+  /* When placed directly inside a card without double borders */
+  .card > .table-wrap {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .table {
+    width: 100%;
+    text-align: left;
+    font-size: var(--lans-text-sm);
+  }
+
+  .table thead th {
+    padding: 0.75rem 1rem;
+    font-size: var(--lans-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--lans-text-muted);
+    background-color: var(--lans-surface-subtle);
+    border-bottom: 1px solid var(--lans-border);
+    white-space: nowrap;
+  }
+
+  .table.table-sticky thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  .table tbody td {
+    padding: 0.85rem 1rem;
+    color: var(--lans-text);
+    border-bottom: 1px solid var(--lans-border);
+    vertical-align: middle;
+  }
+
+  .table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .table tbody tr {
+    transition: background-color var(--lans-transition);
+  }
+
+  .table tbody tr:hover {
+    background-color: color-mix(in srgb, var(--lans-primary) 4%, var(--lans-surface-subtle));
+  }
+
+  .table-striped tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--lans-surface-subtle) 55%, transparent);
+  }
+
+  .table-compact thead th {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .table-compact tbody td {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .table-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--lans-space-1);
+  }
+
+  /* Pagination */
+  .pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lans-space-1);
+  }
+
+  .page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--lans-radius-md);
+    border: 1px solid var(--lans-border);
+    background-color: var(--lans-surface);
+    color: var(--lans-text-muted);
+    font-size: var(--lans-text-xs);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--lans-transition), border-color var(--lans-transition), color var(--lans-transition);
+  }
+
+  .page-btn:hover:not(:disabled) {
+    background-color: var(--lans-surface-subtle);
+    color: var(--lans-text);
+  }
+
+  .page-btn.active {
+    background-color: var(--lans-primary);
+    border-color: transparent;
+    color: var(--lans-on-accent);
+  }
+
+  .page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,75 @@
+/* Minimal docs-only styles (all dashboard UI comes from LansCSS) */
+html {
+  scroll-behavior: smooth;
+}
+
+.docs-hero {
+  background:
+    radial-gradient(600px circle at 10% 0%, color-mix(in srgb, var(--lans-primary) 14%, transparent), transparent 60%),
+    radial-gradient(500px circle at 95% 20%, color-mix(in srgb, var(--lans-secondary) 12%, transparent), transparent 55%),
+    var(--lans-surface);
+}
+
+.docs-code {
+  padding: var(--lans-space-4);
+  border-radius: var(--lans-radius-md);
+  background-color: var(--lans-surface-subtle);
+  border: 1px solid var(--lans-border);
+  font-family: var(--lans-font-mono);
+  font-size: var(--lans-text-xs);
+  line-height: 1.6;
+  overflow-x: auto;
+  color: var(--lans-text);
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lans-space-2);
+}
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--lans-radius-full);
+  border: 2px solid var(--lans-surface);
+  box-shadow: 0 0 0 1px var(--lans-border-strong);
+  cursor: pointer;
+  transition: transform var(--lans-transition), box-shadow var(--lans-transition);
+}
+
+.swatch:hover {
+  transform: scale(1.08);
+}
+
+.swatch.active {
+  box-shadow: 0 0 0 2px var(--lans-surface), 0 0 0 4px var(--lans-primary);
+}
+
+.color-picker-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lans-space-2);
+  padding: 0.25rem 0.65rem 0.25rem 0.35rem;
+  border-radius: var(--lans-radius-full);
+  border: 1px solid var(--lans-border);
+  background-color: var(--lans-surface-subtle);
+  font-size: var(--lans-text-xs);
+  font-weight: 600;
+  color: var(--lans-text-muted);
+}
+
+.color-picker-wrap input[type="color"] {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--lans-radius-full);
+  background: none;
+  cursor: pointer;
+}
+
+.section-anchor {
+  scroll-margin-top: calc(var(--lans-topbar-height) + 20px);
+}

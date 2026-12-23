@@ -1,0 +1,200 @@
+@layer components {
+  /* ==========================================================================
+     Native Modal (<dialog class="modal">)
+     ========================================================================== */
+  dialog.modal {
+    margin: auto;
+    padding: 0;
+    width: min(500px, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    border: 1px solid var(--lans-border);
+    border-radius: var(--lans-radius-xl);
+    background-color: var(--lans-surface);
+    color: var(--lans-text);
+    box-shadow: var(--lans-shadow-lg);
+    overflow: hidden;
+  }
+
+  dialog.modal[open] {
+    display: flex;
+    flex-direction: column;
+    animation: lans-modal-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  dialog.modal::backdrop {
+    background-color: rgba(15, 20, 36, 0.48);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lans-space-3);
+    padding: var(--lans-space-5);
+    border-bottom: 1px solid var(--lans-border);
+  }
+
+  .modal-body {
+    padding: var(--lans-space-5);
+    overflow-y: auto;
+  }
+
+  .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--lans-space-2);
+    padding: var(--lans-space-4) var(--lans-space-5);
+    border-top: 1px solid var(--lans-border);
+    background-color: color-mix(in srgb, var(--lans-surface-subtle) 50%, transparent);
+  }
+
+  @keyframes lans-modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* ==========================================================================
+     Zero-JS Dropdown (<details class="dropdown">) & Native Popover
+     ========================================================================== */
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .dropdown > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .dropdown > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dropdown-menu,
+  .popover[popover] {
+    min-width: 190px;
+    padding: var(--lans-space-2);
+    border-radius: var(--lans-radius-lg);
+    border: 1px solid var(--lans-border);
+    background-color: var(--lans-surface);
+    color: var(--lans-text);
+    box-shadow: var(--lans-shadow-md);
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 45;
+  }
+
+  .dropdown.dropdown-right .dropdown-menu {
+    left: auto;
+    right: 0;
+  }
+
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: var(--lans-space-2);
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--lans-radius-sm);
+    font-size: var(--lans-text-sm);
+    color: var(--lans-text);
+    text-align: left;
+    transition: background-color var(--lans-transition), color var(--lans-transition);
+  }
+
+  .dropdown-item:hover {
+    background-color: var(--lans-surface-subtle);
+  }
+
+  .dropdown-item.danger {
+    color: var(--lans-danger-text);
+  }
+
+  .dropdown-item.danger:hover {
+    background-color: var(--lans-danger-soft);
+  }
+
+  .dropdown-divider {
+    height: 1px;
+    margin: var(--lans-space-1) 0;
+    background-color: var(--lans-border);
+  }
+
+  /* ==========================================================================
+     Navigation Tabs
+     ========================================================================== */
+  .tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lans-space-1);
+    padding: 4px;
+    border-radius: var(--lans-radius-md);
+    background-color: var(--lans-surface-subtle);
+    border: 1px solid var(--lans-border);
+  }
+
+  .tab {
+    padding: 0.42rem 0.9rem;
+    border-radius: calc(var(--lans-radius-md) - 3px);
+    font-size: var(--lans-text-sm);
+    font-weight: 500;
+    color: var(--lans-text-muted);
+    transition: background-color var(--lans-transition), color var(--lans-transition), box-shadow var(--lans-transition);
+  }
+
+  .tab:hover {
+    color: var(--lans-text);
+  }
+
+  .tab.active,
+  .tab[aria-selected="true"] {
+    background-color: var(--lans-surface);
+    color: var(--lans-text);
+    font-weight: 600;
+    box-shadow: var(--lans-shadow-xs);
+  }
+
+  /* ==========================================================================
+     Pure-CSS Tooltip ([data-tooltip])
+     ========================================================================== */
+  [data-tooltip] {
+    position: relative;
+  }
+
+  [data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--lans-radius-sm);
+    background-color: var(--lans-text);
+    color: var(--lans-surface);
+    font-size: var(--lans-text-xs);
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 60;
+    transition: opacity var(--lans-transition), transform var(--lans-transition);
+  }
+
+  [data-tooltip]:hover::after,
+  [data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

@@ -1,0 +1,162 @@
+@layer components {
+  /* ==========================================================================
+     Forms, Inputs, Selects & Pure-CSS Switches
+     ========================================================================== */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .label {
+    font-size: var(--lans-text-sm);
+    font-weight: 600;
+    color: var(--lans-text);
+  }
+
+  .hint {
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+  }
+
+  .input,
+  .select,
+  .textarea {
+    width: 100%;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--lans-radius-md);
+    border: 1px solid var(--lans-border);
+    background-color: var(--lans-surface);
+    color: var(--lans-text);
+    font-size: var(--lans-text-sm);
+    line-height: 1.4;
+    transition: border-color var(--lans-transition), box-shadow var(--lans-transition), background-color var(--lans-transition);
+  }
+
+  .input::placeholder,
+  .textarea::placeholder {
+    color: var(--lans-text-subtle);
+  }
+
+  .input:hover:not(:disabled),
+  .select:hover:not(:disabled),
+  .textarea:hover:not(:disabled) {
+    border-color: var(--lans-border-strong);
+  }
+
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    outline: none;
+    border-color: var(--lans-primary);
+    box-shadow: var(--lans-ring);
+  }
+
+  .input:disabled,
+  .select:disabled,
+  .textarea:disabled {
+    background-color: var(--lans-surface-subtle);
+    color: var(--lans-text-subtle);
+    cursor: not-allowed;
+  }
+
+  .textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  /* Validation States */
+  .input.is-valid,
+  .select.is-valid,
+  .textarea.is-valid {
+    border-color: var(--lans-success);
+  }
+
+  .input.is-invalid,
+  .select.is-invalid,
+  .textarea.is-invalid {
+    border-color: var(--lans-danger);
+  }
+
+  .input.is-invalid:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lans-danger) 22%, transparent);
+  }
+
+  /* Input with Leading Icon (e.g. Search bar) */
+  .input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-group .input-icon {
+    position: absolute;
+    left: 0.8rem;
+    color: var(--lans-text-subtle);
+    pointer-events: none;
+    display: inline-flex;
+  }
+
+  .input-group .input {
+    padding-left: 2.35rem;
+  }
+
+  /* Checkboxes & Radios */
+  .check-row {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lans-space-2);
+    font-size: var(--lans-text-sm);
+    color: var(--lans-text);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .checkbox,
+  .radio {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--lans-primary);
+    cursor: pointer;
+  }
+
+  /* Pure-CSS Toggle Switch */
+  .switch {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 42px;
+    height: 24px;
+    border-radius: var(--lans-radius-full);
+    background-color: var(--lans-border-strong);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--lans-transition);
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--lans-radius-full);
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform var(--lans-transition);
+  }
+
+  .switch:checked {
+    background-color: var(--lans-primary);
+  }
+
+  .switch:checked::after {
+    transform: translateX(18px);
+  }
+
+  .switch:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

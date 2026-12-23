@@ -1,0 +1,89 @@
+@layer components {
+  /* ==========================================================================
+     Alerts & Banners
+     ========================================================================== */
+  .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--lans-space-3);
+    padding: var(--lans-space-4);
+    border-radius: var(--lans-radius-md);
+    border: 1px solid var(--lans-border);
+    background-color: var(--lans-surface-subtle);
+    color: var(--lans-text);
+    font-size: var(--lans-text-sm);
+  }
+
+  .alert-primary {
+    background-color: var(--lans-primary-soft);
+    border-color: var(--lans-primary-border);
+    color: var(--lans-primary-text);
+  }
+
+  .alert-success {
+    background-color: var(--lans-success-soft);
+    border-color: color-mix(in srgb, var(--lans-success) 28%, transparent);
+    color: var(--lans-success-text);
+  }
+
+  .alert-warning {
+    background-color: var(--lans-warning-soft);
+    border-color: color-mix(in srgb, var(--lans-warning) 30%, transparent);
+    color: var(--lans-warning-text);
+  }
+
+  .alert-danger {
+    background-color: var(--lans-danger-soft);
+    border-color: color-mix(in srgb, var(--lans-danger) 28%, transparent);
+    color: var(--lans-danger-text);
+  }
+
+  .alert-info {
+    background-color: var(--lans-info-soft);
+    border-color: color-mix(in srgb, var(--lans-info) 28%, transparent);
+    color: var(--lans-info-text);
+  }
+
+  .alert-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+  }
+
+  .alert-title {
+    font-weight: 600;
+    font-size: var(--lans-text-sm);
+  }
+
+  .alert-desc {
+    font-size: var(--lans-text-xs);
+    opacity: 0.9;
+  }
+
+  /* ==========================================================================
+     Empty State
+     ========================================================================== */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--lans-space-3);
+    padding: var(--lans-space-10) var(--lans-space-6);
+    border: 1px dashed var(--lans-border-strong);
+    border-radius: var(--lans-radius-lg);
+    background-color: color-mix(in srgb, var(--lans-surface-subtle) 45%, transparent);
+  }
+
+  .empty-state-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--lans-radius-lg);
+    display: grid;
+    place-items: center;
+    background-color: var(--lans-primary-soft);
+    color: var(--lans-primary-text);
+  }
+}

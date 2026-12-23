@@ -1,0 +1,201 @@
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* Typography */
+    --lans-font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --lans-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --lans-text-xs: 0.75rem;
+    --lans-text-sm: 0.875rem;
+    --lans-text-md: 0.9375rem;
+    --lans-text-lg: 1.125rem;
+    --lans-text-xl: 1.375rem;
+    --lans-text-2xl: 1.75rem;
+
+    /* Neutral Light Grey Surfaces */
+    --lans-bg: #f4f4f5;
+    --lans-surface: #ffffff;
+    --lans-surface-subtle: #ececef;
+    --lans-surface-hover: #e4e4e7;
+
+    /* Soft Neutral Borders */
+    --lans-border: #e4e4e7;
+    --lans-border-strong: #d4d4d8;
+
+    /* Comfortable Neutral Text Hierarchy */
+    --lans-text: #18181b;
+    --lans-text-muted: #52525b;
+    --lans-text-subtle: #71717a;
+
+    /* Soft Colorful Accents (Teal Primary, zero purple) */
+    --lans-primary: #0d9488;
+    --lans-secondary: #0284c7;
+    --lans-success: #10b981;
+    --lans-warning: #f59e0b;
+    --lans-danger: #f43f5e;
+    --lans-info: #0ea5e9;
+
+    /* Auto-derived Soft Tints & Hover States */
+    --lans-primary-hover: color-mix(in srgb, var(--lans-primary) 86%, #042f2e);
+    --lans-primary-soft: color-mix(in srgb, var(--lans-primary) 12%, transparent);
+    --lans-primary-border: color-mix(in srgb, var(--lans-primary) 28%, transparent);
+    --lans-primary-text: color-mix(in srgb, var(--lans-primary) 82%, #18181b);
+
+    --lans-secondary-soft: color-mix(in srgb, var(--lans-secondary) 12%, transparent);
+    --lans-secondary-text: color-mix(in srgb, var(--lans-secondary) 82%, #18181b);
+
+    --lans-success-soft: color-mix(in srgb, var(--lans-success) 13%, transparent);
+    --lans-success-text: color-mix(in srgb, var(--lans-success) 78%, #064e3b);
+
+    --lans-warning-soft: color-mix(in srgb, var(--lans-warning) 15%, transparent);
+    --lans-warning-text: color-mix(in srgb, var(--lans-warning) 76%, #78350f);
+
+    --lans-danger-soft: color-mix(in srgb, var(--lans-danger) 12%, transparent);
+    --lans-danger-text: color-mix(in srgb, var(--lans-danger) 82%, #881337);
+
+    --lans-info-soft: color-mix(in srgb, var(--lans-info) 13%, transparent);
+    --lans-info-text: color-mix(in srgb, var(--lans-info) 80%, #0c4a6e);
+
+    --lans-on-accent: #ffffff;
+
+    /* Spacing Scale */
+    --lans-space-1: 0.25rem;
+    --lans-space-2: 0.5rem;
+    --lans-space-3: 0.75rem;
+    --lans-space-4: 1rem;
+    --lans-space-5: 1.25rem;
+    --lans-space-6: 1.5rem;
+    --lans-space-8: 2rem;
+    --lans-space-10: 2.5rem;
+    --lans-space-12: 3rem;
+
+    /* Friendly Border Radius */
+    --lans-radius-sm: 6px;
+    --lans-radius-md: 10px;
+    --lans-radius-lg: 14px;
+    --lans-radius-xl: 18px;
+    --lans-radius-full: 9999px;
+
+    /* Diffused Soft Neutral Shadows */
+    --lans-shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+    --lans-shadow-sm: 0 2px 6px rgba(24, 24, 27, 0.05), 0 1px 2px rgba(24, 24, 27, 0.03);
+    --lans-shadow-md: 0 8px 20px -4px rgba(24, 24, 27, 0.08), 0 2px 6px -2px rgba(24, 24, 27, 0.04);
+    --lans-shadow-lg: 0 16px 36px -8px rgba(24, 24, 27, 0.12), 0 4px 12px -4px rgba(24, 24, 27, 0.05);
+
+    /* Focus Ring */
+    --lans-ring: 0 0 0 3px color-mix(in srgb, var(--lans-primary) 22%, transparent);
+
+    /* Dashboard Layout Defaults */
+    --lans-sidebar-width: 260px;
+    --lans-topbar-height: 64px;
+    --lans-container-max: 1440px;
+
+    /* Motion */
+    --lans-transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Explicit Dark Mode (Neutral Dark Grey, zero navy) */
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --lans-bg: #141416;
+    --lans-surface: #1c1c1f;
+    --lans-surface-subtle: #26262a;
+    --lans-surface-hover: #2f2f35;
+
+    --lans-border: #2c2c31;
+    --lans-border-strong: #3f3f46;
+
+    --lans-text: #f4f4f5;
+    --lans-text-muted: #a1a1aa;
+    --lans-text-subtle: #71717a;
+
+    --lans-primary: #2dd4bf;
+    --lans-secondary: #38bdf8;
+    --lans-success: #34d399;
+    --lans-warning: #fbbf24;
+    --lans-danger: #fb7185;
+    --lans-info: #38bdf8;
+
+    --lans-primary-hover: color-mix(in srgb, var(--lans-primary) 86%, #ffffff);
+    --lans-primary-soft: color-mix(in srgb, var(--lans-primary) 15%, transparent);
+    --lans-primary-border: color-mix(in srgb, var(--lans-primary) 30%, transparent);
+    --lans-primary-text: color-mix(in srgb, var(--lans-primary) 88%, #ffffff);
+
+    --lans-secondary-soft: color-mix(in srgb, var(--lans-secondary) 15%, transparent);
+    --lans-secondary-text: color-mix(in srgb, var(--lans-secondary) 88%, #ffffff);
+
+    --lans-success-soft: color-mix(in srgb, var(--lans-success) 15%, transparent);
+    --lans-success-text: color-mix(in srgb, var(--lans-success) 85%, #ffffff);
+
+    --lans-warning-soft: color-mix(in srgb, var(--lans-warning) 16%, transparent);
+    --lans-warning-text: color-mix(in srgb, var(--lans-warning) 85%, #ffffff);
+
+    --lans-danger-soft: color-mix(in srgb, var(--lans-danger) 16%, transparent);
+    --lans-danger-text: color-mix(in srgb, var(--lans-danger) 85%, #ffffff);
+
+    --lans-info-soft: color-mix(in srgb, var(--lans-info) 16%, transparent);
+    --lans-info-text: color-mix(in srgb, var(--lans-info) 85%, #ffffff);
+
+    --lans-on-accent: #111113;
+
+    --lans-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --lans-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --lans-shadow-md: 0 10px 24px -4px rgba(0, 0, 0, 0.42);
+    --lans-shadow-lg: 0 18px 40px -8px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Automatic Dark Mode when OS prefers dark and no explicit light theme is set */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+
+      --lans-bg: #141416;
+      --lans-surface: #1c1c1f;
+      --lans-surface-subtle: #26262a;
+      --lans-surface-hover: #2f2f35;
+
+      --lans-border: #2c2c31;
+      --lans-border-strong: #3f3f46;
+
+      --lans-text: #f4f4f5;
+      --lans-text-muted: #a1a1aa;
+      --lans-text-subtle: #71717a;
+
+      --lans-primary: #2dd4bf;
+      --lans-secondary: #38bdf8;
+      --lans-success: #34d399;
+      --lans-warning: #fbbf24;
+      --lans-danger: #fb7185;
+      --lans-info: #38bdf8;
+
+      --lans-primary-hover: color-mix(in srgb, var(--lans-primary) 86%, #ffffff);
+      --lans-primary-soft: color-mix(in srgb, var(--lans-primary) 15%, transparent);
+      --lans-primary-border: color-mix(in srgb, var(--lans-primary) 30%, transparent);
+      --lans-primary-text: color-mix(in srgb, var(--lans-primary) 88%, #ffffff);
+
+      --lans-secondary-soft: color-mix(in srgb, var(--lans-secondary) 15%, transparent);
+      --lans-secondary-text: color-mix(in srgb, var(--lans-secondary) 88%, #ffffff);
+
+      --lans-success-soft: color-mix(in srgb, var(--lans-success) 15%, transparent);
+      --lans-success-text: color-mix(in srgb, var(--lans-success) 85%, #ffffff);
+
+      --lans-warning-soft: color-mix(in srgb, var(--lans-warning) 16%, transparent);
+      --lans-warning-text: color-mix(in srgb, var(--lans-warning) 85%, #ffffff);
+
+      --lans-danger-soft: color-mix(in srgb, var(--lans-danger) 16%, transparent);
+      --lans-danger-text: color-mix(in srgb, var(--lans-danger) 85%, #ffffff);
+
+      --lans-info-soft: color-mix(in srgb, var(--lans-info) 16%, transparent);
+      --lans-info-text: color-mix(in srgb, var(--lans-info) 85%, #ffffff);
+
+      --lans-on-accent: #111113;
+
+      --lans-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --lans-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --lans-shadow-md: 0 10px 24px -4px rgba(0, 0, 0, 0.42);
+      --lans-shadow-lg: 0 18px 40px -8px rgba(0, 0, 0, 0.55);
+    }
+  }
+}

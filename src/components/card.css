@@ -1,0 +1,163 @@
+@layer components {
+  /* ==========================================================================
+     Cards & Stat Cards
+     ========================================================================== */
+  .card {
+    background-color: var(--lans-surface);
+    border: 1px solid var(--lans-border);
+    border-radius: var(--lans-radius-lg);
+    box-shadow: var(--lans-shadow-xs);
+    display: flex;
+    flex-direction: column;
+    transition: border-color var(--lans-transition), box-shadow var(--lans-transition), transform var(--lans-transition);
+  }
+
+  .card-hover:hover {
+    border-color: var(--lans-border-strong);
+    box-shadow: var(--lans-shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lans-space-3);
+    padding: var(--lans-space-5) var(--lans-space-5) 0;
+  }
+
+  .card-header.bordered {
+    padding-bottom: var(--lans-space-4);
+    border-bottom: 1px solid var(--lans-border);
+  }
+
+  .card-title {
+    font-size: var(--lans-text-md);
+    font-weight: 600;
+    color: var(--lans-text);
+  }
+
+  .card-subtitle {
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+    margin-top: 2px;
+  }
+
+  .card-body {
+    padding: var(--lans-space-5);
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lans-space-3);
+    padding: var(--lans-space-4) var(--lans-space-5);
+    border-top: 1px solid var(--lans-border);
+    background-color: color-mix(in srgb, var(--lans-surface-subtle) 50%, transparent);
+    border-radius: 0 0 var(--lans-radius-lg) var(--lans-radius-lg);
+  }
+
+  /* Stat / KPI Card */
+  .stat-card {
+    background-color: var(--lans-surface);
+    border: 1px solid var(--lans-border);
+    border-radius: var(--lans-radius-lg);
+    padding: var(--lans-space-5);
+    box-shadow: var(--lans-shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: var(--lans-space-3);
+    transition: border-color var(--lans-transition), box-shadow var(--lans-transition);
+  }
+
+  .stat-card:hover {
+    border-color: var(--lans-border-strong);
+    box-shadow: var(--lans-shadow-sm);
+  }
+
+  .stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lans-space-3);
+  }
+
+  .stat-label {
+    font-size: var(--lans-text-sm);
+    font-weight: 500;
+    color: var(--lans-text-muted);
+  }
+
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--lans-radius-md);
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    background-color: var(--lans-primary-soft);
+    color: var(--lans-primary-text);
+  }
+
+  .stat-icon-secondary {
+    background-color: var(--lans-secondary-soft);
+    color: var(--lans-secondary-text);
+  }
+
+  .stat-icon-success {
+    background-color: var(--lans-success-soft);
+    color: var(--lans-success-text);
+  }
+
+  .stat-icon-warning {
+    background-color: var(--lans-warning-soft);
+    color: var(--lans-warning-text);
+  }
+
+  .stat-icon-danger {
+    background-color: var(--lans-danger-soft);
+    color: var(--lans-danger-text);
+  }
+
+  .stat-icon-info {
+    background-color: var(--lans-info-soft);
+    color: var(--lans-info-text);
+  }
+
+  .stat-value {
+    font-size: var(--lans-text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--lans-text);
+  }
+
+  .stat-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--lans-space-2);
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+  }
+
+  .stat-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 600;
+    padding: 0.125rem 0.45rem;
+    border-radius: var(--lans-radius-full);
+  }
+
+  .stat-trend.up {
+    background-color: var(--lans-success-soft);
+    color: var(--lans-success-text);
+  }
+
+  .stat-trend.down {
+    background-color: var(--lans-danger-soft);
+    color: var(--lans-danger-text);
+  }
+}

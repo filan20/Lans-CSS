@@ -1,0 +1,48 @@
+{
+  "name": "lanscss",
+  "version": "0.1.0",
+  "description": "A lightweight, soft colorful pure CSS library for modern dashboards.",
+  "homepage": "https://filan20.github.io/Lans-CSS/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/filan20/Lans-CSS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/filan20/Lans-CSS/issues"
+  },
+  "main": "dist/lans.min.css",
+  "style": "dist/lans.min.css",
+  "exports": {
+    ".": "./dist/lans.min.css",
+    "./full": "./dist/lans.css",
+    "./min": "./dist/lans.min.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:full": "lightningcss --bundle src/lans.css -o dist/lans.css",
+    "build:min": "lightningcss --minify --bundle src/lans.css -o dist/lans.min.css",
+    "build:docs": "node -e \"const fs=require('fs'); fs.mkdirSync('docs',{recursive:true}); fs.copyFileSync('dist/lans.min.css','docs/lans.min.css');\"",
+    "build": "npm run build:full && npm run build:min && npm run build:docs",
+    "dev": "lightningcss --watch --bundle src/lans.css -o dist/lans.css"
+  },
+  "keywords": [
+    "css",
+    "pure-css",
+    "dashboard",
+    "admin",
+    "ui",
+    "lightweight",
+    "soft-ui",
+    "zero-js",
+    "lanscss"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "lightningcss-cli": "^1.29.2"
+  }
+}
