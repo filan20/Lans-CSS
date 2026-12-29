@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Not Found | LansCSS Template</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lans.min.css" />
+  <style>
+    .err-page {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: var(--lans-space-6);
+      background:
+        radial-gradient(560px circle at 20% 25%, color-mix(in srgb, var(--lans-primary) 18%, transparent), transparent 60%),
+        radial-gradient(520px circle at 80% 75%, color-mix(in srgb, var(--lans-warning) 14%, transparent), transparent 60%),
+        var(--lans-bg);
+    }
+    .err-card {
+      width: min(520px, 100%);
+      padding: var(--lans-space-8);
+      border-radius: var(--lans-radius-xl);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="err-page">
+    <section class="glass-reeded err-card stack items-center">
+      <div class="row">
+        <div class="loader-radar" aria-hidden="true"></div>
+        <span class="badge badge-patch badge-primary">ROUTE NOT FOUND</span>
+      </div>
+
+      <div class="digit-group" aria-label="404">
+        <span class="digit-tile" style="min-width: 54px; height: 68px; font-size: 2rem;">4</span>
+        <span class="digit-tile digit-tile-accent" style="min-width: 54px; height: 68px; font-size: 2rem;">0</span>
+        <span class="digit-tile" style="min-width: 54px; height: 68px; font-size: 2rem;">4</span>
+      </div>
+
+      <div class="stack" style="gap: 0.4rem;">
+        <h1>Page drifted off the radar</h1>
+        <p class="text-sm text-muted">The dashboard route you requested does not exist or may have been moved to a new endpoint.</p>
+      </div>
+
+      <div class="row">
+        <a href="../index.html" class="btn btn-primary btn-pill btn-shine btn-arrow">Back to Dashboard <span class="arrow">&rarr;</span></a>
+        <button type="button" id="tpl-theme-btn" class="btn btn-pill">Toggle Theme</button>
+      </div>
+
+      <div class="divider">Quick Links</div>
+
+      <div class="row">
+        <a href="./users.html" class="text-xs text-primary font-semibold">Users CRUD</a>
+        <a href="./analytics.html" class="text-xs text-primary font-semibold">Analytics</a>
+        <a href="./status.html" class="text-xs text-primary font-semibold">System Status</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("tpl-theme-btn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

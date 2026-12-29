@@ -1,0 +1,262 @@
+@layer components {
+  /* ==========================================================================
+     Floating Label Input (.floating-field — Materialize-inspired, Pure CSS)
+     Note: Input must include placeholder=" " (single space)
+     ========================================================================== */
+  .floating-field {
+    position: relative;
+  }
+
+  .floating-field .input,
+  .floating-field .textarea {
+    padding-top: 1.25rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .floating-field > label {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: var(--lans-text-sm);
+    color: var(--lans-text-subtle);
+    pointer-events: none;
+    transform-origin: left center;
+    transition: transform 160ms ease, top 160ms ease, font-size 160ms ease, color 160ms ease;
+  }
+
+  .floating-field:has(.textarea) > label {
+    top: 1.1rem;
+  }
+
+  .floating-field .input:focus + label,
+  .floating-field .input:not(:placeholder-shown) + label,
+  .floating-field .textarea:focus + label,
+  .floating-field .textarea:not(:placeholder-shown) + label {
+    top: 0.42rem;
+    transform: translateY(0);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--lans-primary-text);
+  }
+
+  /* ==========================================================================
+     Input Addons / Prefix & Suffix (.input-addon — Bulma-inspired)
+     ========================================================================== */
+  .input-addon {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .input-addon > .input,
+  .input-addon > .select {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-radius: 0;
+  }
+
+  .input-addon > .addon {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0.8rem;
+    font-size: var(--lans-text-xs);
+    font-weight: 600;
+    color: var(--lans-text-muted);
+    background-color: var(--lans-surface-subtle);
+    border: 1px solid var(--lans-border);
+    white-space: nowrap;
+  }
+
+  .input-addon > .btn {
+    border-radius: 0;
+  }
+
+  .input-addon > :first-child {
+    border-top-left-radius: var(--lans-radius-md);
+    border-bottom-left-radius: var(--lans-radius-md);
+  }
+
+  .input-addon > :last-child {
+    border-top-right-radius: var(--lans-radius-md);
+    border-bottom-right-radius: var(--lans-radius-md);
+  }
+
+  .input-addon > * + * {
+    margin-left: -1px;
+  }
+
+  .input-addon > .input:focus,
+  .input-addon > .select:focus {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ==========================================================================
+     File Upload Dropzone (.file-drop)
+     ========================================================================== */
+  .file-drop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--lans-space-2);
+    padding: var(--lans-space-6);
+    border: 1.5px dashed var(--lans-border-strong);
+    border-radius: var(--lans-radius-lg);
+    background-color: color-mix(in srgb, var(--lans-surface-subtle) 50%, transparent);
+    cursor: pointer;
+    transition: border-color var(--lans-transition), background-color var(--lans-transition);
+  }
+
+  .file-drop:hover,
+  .file-drop:focus-within {
+    border-color: var(--lans-primary);
+    background-color: var(--lans-primary-soft);
+  }
+
+  .file-drop input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .file-drop-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--lans-radius-md);
+    display: grid;
+    place-items: center;
+    background-color: var(--lans-surface);
+    border: 1px solid var(--lans-border);
+    color: var(--lans-primary-text);
+  }
+
+  .file-drop-title {
+    font-size: var(--lans-text-sm);
+    font-weight: 600;
+    color: var(--lans-text);
+  }
+
+  .file-drop-hint {
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+  }
+
+  /* ==========================================================================
+     Custom Range Slider (.range)
+     ========================================================================== */
+  .range {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: var(--lans-radius-full);
+    background-color: var(--lans-surface-hover);
+    cursor: pointer;
+  }
+
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--lans-radius-full);
+    background-color: var(--lans-primary);
+    border: 2.5px solid var(--lans-surface);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+
+  .range::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+    box-shadow: var(--lans-ring);
+  }
+
+  .range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: var(--lans-radius-full);
+    background-color: var(--lans-primary);
+    border: 2.5px solid var(--lans-surface);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+
+  /* ==========================================================================
+     Dismissible Chips / Filter Tags (.chip)
+     ========================================================================== */
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lans-space-2);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--lans-radius-full);
+    border: 1px solid var(--lans-border);
+    background-color: var(--lans-surface);
+    color: var(--lans-text);
+    font-size: var(--lans-text-xs);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .chip-primary {
+    background-color: var(--lans-primary-soft);
+    border-color: var(--lans-primary-border);
+    color: var(--lans-primary-text);
+  }
+
+  .chip-success {
+    background-color: var(--lans-success-soft);
+    border-color: color-mix(in srgb, var(--lans-success) 26%, transparent);
+    color: var(--lans-success-text);
+  }
+
+  .chip-warning {
+    background-color: var(--lans-warning-soft);
+    border-color: color-mix(in srgb, var(--lans-warning) 28%, transparent);
+    color: var(--lans-warning-text);
+  }
+
+  .chip-danger {
+    background-color: var(--lans-danger-soft);
+    border-color: color-mix(in srgb, var(--lans-danger) 26%, transparent);
+    color: var(--lans-danger-text);
+  }
+
+  .chip .avatar-sm {
+    width: 20px;
+    height: 20px;
+    margin-left: -0.35rem;
+    font-size: 0.6rem;
+  }
+
+  .chip-close {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    margin-right: -0.2rem;
+    border-radius: var(--lans-radius-full);
+    color: currentColor;
+    opacity: 0.65;
+    font-size: 0.85rem;
+    line-height: 1;
+    transition: opacity var(--lans-transition), background-color var(--lans-transition);
+  }
+
+  .chip-close:hover {
+    opacity: 1;
+    background-color: color-mix(in srgb, currentColor 14%, transparent);
+  }
+}

@@ -1,0 +1,344 @@
+@layer components {
+  /* ==========================================================================
+     07 Selection Cards (.select-card — Pure CSS :has(input:checked))
+     ========================================================================== */
+  .select-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--lans-space-3);
+    padding: var(--lans-space-4);
+    border-radius: var(--lans-radius-lg);
+    border: 1.5px solid var(--lans-border);
+    background-color: var(--lans-surface);
+    cursor: pointer;
+    transition:
+      border-color var(--lans-transition),
+      background-color var(--lans-transition),
+      box-shadow var(--lans-transition);
+  }
+
+  .select-card:hover {
+    border-color: var(--lans-border-strong);
+    background-color: color-mix(in srgb, var(--lans-surface-subtle) 55%, var(--lans-surface));
+  }
+
+  .select-card:has(input:checked) {
+    border-color: var(--lans-primary);
+    background-color: var(--lans-primary-soft);
+    box-shadow: var(--lans-ring);
+  }
+
+  .select-card > input {
+    margin-top: 2px;
+    accent-color: var(--lans-primary);
+    flex-shrink: 0;
+  }
+
+  .select-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .select-card-title {
+    font-size: var(--lans-text-sm);
+    font-weight: 600;
+    color: var(--lans-text);
+  }
+
+  .select-card-desc {
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+  }
+
+  /* ==========================================================================
+     08 Avatar Status Dot & Corner Notification Indicator
+     ========================================================================== */
+  .avatar-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .avatar-dot {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--lans-radius-full);
+    background-color: var(--lans-success);
+    border: 2px solid var(--lans-surface);
+  }
+
+  .avatar-dot.busy { background-color: var(--lans-danger); }
+  .avatar-dot.away { background-color: var(--lans-warning); }
+  .avatar-dot.offline { background-color: var(--lans-text-subtle); }
+
+  .indicator {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .indicator-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--lans-radius-full);
+    background-color: var(--lans-danger);
+    color: #ffffff;
+    border: 2px solid var(--lans-surface);
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    display: inline-grid;
+    place-items: center;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .indicator-badge.primary { background-color: var(--lans-primary); color: var(--lans-on-accent); }
+  .indicator-badge.success { background-color: var(--lans-success); color: var(--lans-on-accent); }
+  .indicator-badge.dot {
+    min-width: 10px;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    top: -2px;
+    right: -2px;
+  }
+
+  /* ==========================================================================
+     09 Card Status Strip & Corner Ribbon (Tabler-inspired)
+     ========================================================================== */
+  .card-status-top,
+  .card-status-start {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-status-top::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background-color: var(--lans-primary);
+  }
+
+  .card-status-start::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3.5px;
+    background-color: var(--lans-primary);
+  }
+
+  .card-status-top.success::before,
+  .card-status-start.success::before { background-color: var(--lans-success); }
+  .card-status-top.warning::before,
+  .card-status-start.warning::before { background-color: var(--lans-warning); }
+  .card-status-top.danger::before,
+  .card-status-start.danger::before { background-color: var(--lans-danger); }
+  .card-status-top.info::before,
+  .card-status-start.info::before { background-color: var(--lans-info); }
+
+  .card:has(> .ribbon) {
+    position: relative;
+  }
+
+  .ribbon {
+    position: absolute;
+    top: 12px;
+    right: -1px;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--lans-radius-sm) 0 0 var(--lans-radius-sm);
+    background-color: var(--lans-primary);
+    color: var(--lans-on-accent);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: var(--lans-shadow-xs);
+  }
+
+  .ribbon.success { background-color: var(--lans-success); }
+  .ribbon.warning { background-color: var(--lans-warning); }
+  .ribbon.danger { background-color: var(--lans-danger); }
+
+  /* ==========================================================================
+     10 Command Palette Modal (<dialog class="cmd-palette">)
+     ========================================================================== */
+  dialog.cmd-palette {
+    margin: min(14vh, 110px) auto auto;
+    padding: 0;
+    width: min(560px, calc(100vw - 2rem));
+    max-height: 70dvh;
+    border: 1px solid var(--lans-border-strong);
+    border-radius: var(--lans-radius-xl);
+    background-color: var(--lans-surface);
+    color: var(--lans-text);
+    box-shadow: var(--lans-shadow-lg);
+    overflow: hidden;
+  }
+
+  dialog.cmd-palette[open] {
+    display: flex;
+    flex-direction: column;
+    animation: lans-modal-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  dialog.cmd-palette::backdrop {
+    background-color: rgba(15, 20, 30, 0.48);
+    backdrop-filter: blur(4px);
+  }
+
+  .cmd-search {
+    display: flex;
+    align-items: center;
+    gap: var(--lans-space-3);
+    padding: 0.85rem var(--lans-space-4);
+    border-bottom: 1px solid var(--lans-border);
+  }
+
+  .cmd-search input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: var(--lans-text-md);
+    color: var(--lans-text);
+  }
+
+  .cmd-search input::placeholder {
+    color: var(--lans-text-subtle);
+  }
+
+  .cmd-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--lans-space-2);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cmd-group-label {
+    padding: 0.45rem 0.65rem 0.25rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lans-text-subtle);
+  }
+
+  .cmd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lans-space-3);
+    width: 100%;
+    padding: 0.58rem 0.75rem;
+    border-radius: var(--lans-radius-md);
+    font-size: var(--lans-text-sm);
+    color: var(--lans-text);
+    text-align: left;
+    transition: background-color var(--lans-transition), color var(--lans-transition);
+  }
+
+  .cmd-item:hover,
+  .cmd-item:focus-visible {
+    background-color: var(--lans-primary-soft);
+    color: var(--lans-primary-text);
+    box-shadow: none;
+  }
+
+  .cmd-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lans-space-3);
+    padding: 0.6rem var(--lans-space-4);
+    border-top: 1px solid var(--lans-border);
+    background-color: var(--lans-surface-subtle);
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+  }
+
+  /* ==========================================================================
+     11 Button Loading State & Fieldset
+     ========================================================================== */
+  .btn.is-loading {
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  .btn.is-loading::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: var(--lans-radius-full);
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    animation: lans-spin 0.75s linear infinite;
+    flex-shrink: 0;
+  }
+
+  .fieldset {
+    border: 1px solid var(--lans-border);
+    border-radius: var(--lans-radius-lg);
+    padding: var(--lans-space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--lans-space-4);
+  }
+
+  .fieldset > legend {
+    padding: 0 0.5rem;
+    font-size: var(--lans-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--lans-text-muted);
+  }
+
+  /* ==========================================================================
+     12 Interactive Pure-CSS Star Rating Input (.star-rating)
+     ========================================================================== */
+  .star-rating {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .star-rating > input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .star-rating > label {
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--lans-border-strong);
+    cursor: pointer;
+    user-select: none;
+    transition: color 140ms ease, transform 140ms ease;
+  }
+
+  .star-rating > label:hover,
+  .star-rating > label:hover ~ label,
+  .star-rating > input:checked ~ label {
+    color: var(--lans-warning);
+  }
+
+  .star-rating > label:hover {
+    transform: scale(1.14);
+  }
+}

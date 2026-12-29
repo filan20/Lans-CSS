@@ -1,0 +1,369 @@
+@layer components {
+  /* ==========================================================================
+     Tactile Button Micro-Interactions (v2)
+     ========================================================================== */
+  .btn-pill {
+    border-radius: var(--lans-radius-full);
+    padding-inline: 1.2rem;
+  }
+
+  /* 01 Press Down (tactile depth) */
+  .btn-press {
+    box-shadow: 0 3px 0 var(--lans-border-strong);
+    transition: transform 110ms ease, box-shadow 110ms ease, background-color var(--lans-transition);
+  }
+
+  .btn-press.btn-primary {
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--lans-primary) 65%, #000000);
+  }
+
+  .btn-press:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 var(--lans-border-strong);
+  }
+
+  .btn-press.btn-primary:hover:not(:disabled) {
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--lans-primary) 65%, #000000);
+  }
+
+  .btn-press:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--lans-border-strong);
+  }
+
+  .btn-press.btn-primary:active:not(:disabled) {
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--lans-primary) 65%, #000000);
+  }
+
+  /* 02 Diagonal Specular Shine Sweep */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 55%;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent 100%
+    );
+    transform: translateX(-160%) skewX(-18deg);
+    transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .btn-shine:hover:not(:disabled)::after {
+    transform: translateX(260%) skewX(-18deg);
+  }
+
+  /* 03 Fill Sweep (left-to-right accent fill) */
+  .btn-sweep {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 240ms ease, border-color 240ms ease;
+  }
+
+  .btn-sweep::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--lans-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn-sweep:hover:not(:disabled) {
+    color: var(--lans-on-accent);
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .btn-sweep:hover:not(:disabled)::before {
+    transform: scaleX(1);
+  }
+
+  /* 04 Echo Ring (expanding outline pulse on hover) */
+  .btn-echo {
+    position: relative;
+  }
+
+  .btn-echo::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 2px solid var(--lans-primary);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .btn-echo:hover:not(:disabled)::after,
+  .btn-echo:focus-visible::after {
+    animation: lans-echo-ring 680ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  @keyframes lans-echo-ring {
+    0% {
+      opacity: 0.65;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.14, 1.32);
+    }
+  }
+
+  /* 05 Arrow Slide */
+  .btn-arrow .arrow,
+  .btn-arrow svg {
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn-arrow:hover:not(:disabled) .arrow,
+  .btn-arrow:hover:not(:disabled) svg {
+    transform: translateX(4px);
+  }
+
+  /* 06 Error Shake Feedback */
+  .btn-shake:active:not(:disabled),
+  .is-shake {
+    animation: lans-shake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+
+  @keyframes lans-shake {
+    15%, 85% { transform: translateX(-2px); }
+    30%, 70% { transform: translateX(3px); }
+    45%, 60% { transform: translateX(-4px); }
+  }
+
+  /* ==========================================================================
+     3D Keycap Hints (.kbd)
+     ========================================================================== */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.55rem;
+    height: 1.55rem;
+    padding: 0 0.42rem;
+    font-family: var(--lans-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--lans-text);
+    background-color: var(--lans-surface);
+    border: 1px solid var(--lans-border-strong);
+    border-bottom-width: 2.5px;
+    border-radius: var(--lans-radius-sm);
+    box-shadow: 0 1px 0 var(--lans-border);
+    user-select: none;
+    transition: transform 90ms ease, border-bottom-width 90ms ease;
+  }
+
+  .kbd:active {
+    transform: translateY(1.5px);
+    border-bottom-width: 1px;
+  }
+
+  .kbd-accent {
+    background-color: var(--lans-primary);
+    border-color: color-mix(in srgb, var(--lans-primary) 72%, #000000);
+    color: var(--lans-on-accent);
+  }
+
+  .kbd-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* ==========================================================================
+     Pill Stepper Control (- | N | +)
+     ========================================================================== */
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border-radius: var(--lans-radius-full);
+    border: 1px solid var(--lans-border);
+    background-color: var(--lans-surface);
+    box-shadow: var(--lans-shadow-xs);
+  }
+
+  .stepper-btn {
+    width: 28px;
+    height: 28px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: var(--lans-radius-full);
+    font-size: var(--lans-text-md);
+    font-weight: 600;
+    color: var(--lans-text-muted);
+    background-color: var(--lans-surface-subtle);
+    transition: background-color var(--lans-transition), color var(--lans-transition), transform 100ms ease;
+  }
+
+  .stepper-btn:hover:not(:disabled) {
+    background-color: var(--lans-surface-hover);
+    color: var(--lans-text);
+  }
+
+  .stepper-btn:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  .stepper-btn-accent {
+    background-color: var(--lans-primary);
+    color: var(--lans-on-accent);
+  }
+
+  .stepper-btn-accent:hover:not(:disabled) {
+    background-color: var(--lans-primary-hover);
+    color: var(--lans-on-accent);
+  }
+
+  .stepper-value {
+    min-width: 2rem;
+    text-align: center;
+    font-size: var(--lans-text-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--lans-text);
+  }
+
+  /* ==========================================================================
+     Pure-CSS Expandable Search Pill (:focus-within)
+     ========================================================================== */
+  .search-expand {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--lans-radius-full);
+    border: 1px solid var(--lans-border);
+    background-color: var(--lans-surface);
+    overflow: hidden;
+    transition:
+      width 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color var(--lans-transition),
+      box-shadow var(--lans-transition);
+  }
+
+  .search-expand:hover {
+    border-color: var(--lans-border-strong);
+  }
+
+  .search-expand:focus-within,
+  .search-expand:has(input:not(:placeholder-shown)) {
+    width: 220px;
+    border-color: var(--lans-primary);
+    box-shadow: var(--lans-ring);
+  }
+
+  .search-expand .search-icon {
+    position: absolute;
+    left: 10px;
+    display: inline-flex;
+    color: var(--lans-text-muted);
+    pointer-events: none;
+  }
+
+  .search-expand input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 0 0.85rem 0 2.3rem;
+    font-size: var(--lans-text-sm);
+    color: var(--lans-text);
+    cursor: pointer;
+  }
+
+  .search-expand:focus-within input,
+  .search-expand:has(input:not(:placeholder-shown)) input {
+    cursor: text;
+  }
+
+  .search-expand input::placeholder {
+    color: transparent;
+    transition: color 180ms ease;
+  }
+
+  .search-expand:focus-within input::placeholder {
+    color: var(--lans-text-subtle);
+  }
+
+  /* ==========================================================================
+     Dual-Tone Accent & Icon Micro-Animations
+     ========================================================================== */
+  .icon-accent {
+    color: var(--lans-primary);
+  }
+
+  .icon-spin {
+    animation: lans-spin 1.1s linear infinite;
+  }
+
+  .icon-pulse {
+    animation: lans-icon-pulse 1.8s ease-in-out infinite;
+  }
+
+  .btn:hover .icon-wiggle,
+  .icon-wiggle:hover {
+    animation: lans-wiggle 480ms ease-in-out;
+  }
+
+  .btn:hover .icon-bounce,
+  .icon-bounce:hover {
+    animation: lans-bounce-y 460ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn:hover .icon-spin-once,
+  .icon-spin-once:hover {
+    animation: lans-spin 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn:hover .icon-launch,
+  .icon-launch:hover {
+    animation: lans-launch 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes lans-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes lans-wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-16deg); }
+    45% { transform: rotate(14deg); }
+    70% { transform: rotate(-8deg); }
+    85% { transform: rotate(4deg); }
+  }
+
+  @keyframes lans-bounce-y {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-4px); }
+    70% { transform: translateY(1px); }
+  }
+
+  @keyframes lans-launch {
+    0%, 100% { transform: translate(0, 0); }
+    45% { transform: translate(3px, -3px); }
+  }
+
+  @keyframes lans-icon-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.92); }
+  }
+}

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users CRUD | LansCSS Template</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lans.min.css" />
+</head>
+<body>
+  <div class="app">
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation" />
+    <label for="sidebar-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../favicon.svg" alt="LansCSS logo" width="32" height="32" />
+          <span>LansCSS</span>
+        </a>
+        <span class="badge badge-primary">v0.2</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <span class="sidebar-label">Templates</span>
+          <a href="../index.html" class="nav-link">&larr; Main Starter Docs</a>
+          <a href="./users.html" class="nav-link active" aria-current="page">Users CRUD</a>
+          <a href="./ai-console.html" class="nav-link">AI Console</a>
+          <a href="./billing.html" class="nav-link">Billing &amp; Plans</a>
+          <a href="./analytics.html" class="nav-link">Analytics &amp; Audit</a>
+          <a href="./kanban.html" class="nav-link">Kanban Board</a>
+          <a href="./order-detail.html" class="nav-link">Order Detail</a>
+          <a href="./settings.html" class="nav-link">Workspace Settings</a>
+          <a href="./status.html" class="nav-link">System Status</a>
+          <a href="./auth.html" class="nav-link">Auth / Sign In</a>
+          <a href="./404.html" class="nav-link">404 Error Page</a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <label for="sidebar-toggle" class="menu-toggle" aria-label="Open menu">&#9776;</label>
+          <nav class="breadcrumb breadcrumb-chevron" aria-label="Breadcrumb">
+            <a href="../index.html">LansCSS</a>
+            <span>Directory</span>
+            <span class="active" aria-current="page">Users</span>
+          </nav>
+        </div>
+        <div class="topbar-right">
+          <label class="search-expand" aria-label="Search users">
+            <span class="search-icon" aria-hidden="true">&#128269;</span>
+            <input id="user-search" type="search" placeholder="Filter by name..." />
+          </label>
+          <button type="button" id="tpl-theme-btn" class="btn btn-sm">Toggle Theme</button>
+          <button type="button" class="btn btn-primary btn-sm btn-shine" onclick="document.getElementById('user-drawer').showModal()">+ Add User</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1>Team Directory</h1>
+            <p class="page-subtitle">Manage workspace members, roles, 2FA compliance and active invites.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-sm" onclick="showToast('CSV exported', '24 user records downloaded.')">Export CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('user-drawer').showModal()">Invite Member</button>
+          </div>
+        </div>
+
+        <!-- Quick Metrics -->
+        <section class="grid-stats">
+          <article class="stat-card">
+            <span class="stat-label">Total Members</span>
+            <div class="stat-value">24</div>
+            <div class="stat-meta"><span class="stat-trend up">+3</span><span>this month</span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Active Now</span>
+            <div class="stat-value">18</div>
+            <div class="stat-meta"><span class="badge badge-success badge-dot">75% online</span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">2FA Enabled</span>
+            <div class="stat-value">21 / 24</div>
+            <div class="stat-meta"><span class="stat-trend up">87.5%</span><span>compliance</span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Pending Invites</span>
+            <div class="stat-value">2</div>
+            <div class="stat-meta"><span class="badge badge-warning badge-dot">Awaiting</span></div>
+          </article>
+        </section>
+
+        <!-- Filter Bar + Users Table -->
+        <section class="card">
+          <div class="card-header bordered flex-wrap">
+            <div class="chip-group">
+              <span class="chip chip-primary">Status: Active <button type="button" class="chip-close" onclick="this.parentElement.remove()">&times;</button></span>
+              <span class="chip">Role: All <button type="button" class="chip-close" onclick="this.parentElement.remove()">&times;</button></span>
+            </div>
+            <div class="row">
+              <select class="select" style="width: auto;" aria-label="Filter role">
+                <option>All Roles</option>
+                <option>Administrator</option>
+                <option>Editor</option>
+                <option>Viewer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table table-sticky">
+              <thead>
+                <tr>
+                  <th style="width: 36px;"><input type="checkbox" class="checkbox" aria-label="Select all" /></th>
+                  <th>Member</th>
+                  <th>Role</th>
+                  <th>2FA</th>
+                  <th>Status</th>
+                  <th>Last Active</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="user-table-body">
+                <tr>
+                  <td><input type="checkbox" class="checkbox" aria-label="Select Alya" /></td>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <span class="avatar">AR</span>
+                      <div>
+                        <div class="font-semibold">Alya Rahma</div>
+                        <div class="text-xs text-muted">alya@studio.io</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-primary">Admin</span></td>
+                  <td><span class="badge badge-success">Enabled</span></td>
+                  <td><span class="badge badge-success badge-dot">Active</span></td>
+                  <td class="text-xs text-muted">2 mins ago</td>
+                  <td class="text-right">
+                    <details class="dropdown dropdown-right">
+                      <summary class="btn btn-ghost btn-sm">&bull;&bull;&bull;</summary>
+                      <div class="dropdown-menu">
+                        <button type="button" class="dropdown-item" onclick="document.getElementById('user-drawer').showModal()">Edit Member</button>
+                        <button type="button" class="dropdown-item" onclick="showToast('Password link sent', 'Reset email dispatched to Alya.')">Reset Password</button>
+                        <div class="dropdown-divider"></div>
+                        <button type="button" class="dropdown-item danger" onclick="showToast('Member suspended', 'Access revoked immediately.', 'toast-danger')">Suspend</button>
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="checkbox" aria-label="Select Dimas" /></td>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <span class="avatar avatar-info">DK</span>
+                      <div>
+                        <div class="font-semibold">Dimas Kusuma</div>
+                        <div class="text-xs text-muted">dimas@cloud.dev</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge">Editor</span></td>
+                  <td><span class="badge badge-success">Enabled</span></td>
+                  <td><span class="badge badge-success badge-dot">Active</span></td>
+                  <td class="text-xs text-muted">14 mins ago</td>
+                  <td class="text-right">
+                    <details class="dropdown dropdown-right">
+                      <summary class="btn btn-ghost btn-sm">&bull;&bull;&bull;</summary>
+                      <div class="dropdown-menu">
+                        <button type="button" class="dropdown-item" onclick="document.getElementById('user-drawer').showModal()">Edit Member</button>
+                        <button type="button" class="dropdown-item danger" onclick="showToast('Member removed', 'Removed from workspace.', 'toast-danger')">Remove</button>
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="checkbox" aria-label="Select Nadia" /></td>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <span class="avatar avatar-success">NP</span>
+                      <div>
+                        <div class="font-semibold">Nadia Putri</div>
+                        <div class="text-xs text-muted">nadia@craft.co</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge">Editor</span></td>
+                  <td><span class="badge badge-warning">Pending</span></td>
+                  <td><span class="badge badge-warning badge-dot">Invited</span></td>
+                  <td class="text-xs text-muted">Invite sent 1d ago</td>
+                  <td class="text-right">
+                    <details class="dropdown dropdown-right">
+                      <summary class="btn btn-ghost btn-sm">&bull;&bull;&bull;</summary>
+                      <div class="dropdown-menu">
+                        <button type="button" class="dropdown-item" onclick="showToast('Invite resent', 'Email sent to nadia@craft.co.')">Resend Invite</button>
+                        <button type="button" class="dropdown-item danger" onclick="showToast('Invite revoked', 'Link invalidated.', 'toast-danger')">Revoke</button>
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="checkbox" aria-label="Select Raka" /></td>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <span class="avatar avatar-danger">RB</span>
+                      <div>
+                        <div class="font-semibold">Raka Bintang</div>
+                        <div class="text-xs text-muted">raka@pixel.id</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge">Viewer</span></td>
+                  <td><span class="badge badge-danger">Disabled</span></td>
+                  <td><span class="badge badge-danger badge-dot">Suspended</span></td>
+                  <td class="text-xs text-muted">6 days ago</td>
+                  <td class="text-right">
+                    <details class="dropdown dropdown-right">
+                      <summary class="btn btn-ghost btn-sm">&bull;&bull;&bull;</summary>
+                      <div class="dropdown-menu">
+                        <button type="button" class="dropdown-item" onclick="showToast('Member reactivated', 'Raka can now sign in again.')">Reactivate</button>
+                      </div>
+                    </details>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card-footer">
+            <span class="text-xs text-muted">Showing 1-4 of 24 members</span>
+            <div class="pagination">
+              <button type="button" class="page-btn" disabled>&laquo;</button>
+              <button type="button" class="page-btn active">1</button>
+              <button type="button" class="page-btn">2</button>
+              <button type="button" class="page-btn">3</button>
+              <button type="button" class="page-btn">&raquo;</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Add Floating Action Button -->
+  <button type="button" class="fab" onclick="document.getElementById('user-drawer').showModal()" title="Invite member" aria-label="Invite member">+</button>
+
+  <!-- Slide-Over User Drawer -->
+  <dialog id="user-drawer" class="drawer">
+    <div class="drawer-header">
+      <div>
+        <h3 class="card-title">Invite Workspace Member</h3>
+        <p class="card-subtitle">Assign role and security requirements.</p>
+      </div>
+      <form method="dialog">
+        <button class="btn btn-ghost btn-icon btn-sm" aria-label="Close drawer">&times;</button>
+      </form>
+    </div>
+    <form class="drawer-body" id="invite-form" onsubmit="event.preventDefault(); document.getElementById('user-drawer').close(); showToast('Invitation sent', 'Team member will receive a magic link shortly.');">
+      <div class="floating-field">
+        <input id="inv-name" type="text" class="input" placeholder=" " required />
+        <label for="inv-name">Full Name</label>
+      </div>
+      <div class="floating-field">
+        <input id="inv-email" type="email" class="input" placeholder=" " required />
+        <label for="inv-email">Work Email</label>
+      </div>
+      <div class="field">
+        <label for="inv-role" class="label">Access Role</label>
+        <select id="inv-role" class="select">
+          <option>Editor</option>
+          <option>Administrator</option>
+          <option>Viewer</option>
+        </select>
+      </div>
+      <label class="between">
+        <div>
+          <div class="text-sm font-semibold">Require Two-Factor Auth</div>
+          <div class="text-xs text-muted">Enforce OTP setup on first login.</div>
+        </div>
+        <input type="checkbox" class="switch" checked />
+      </label>
+    </form>
+    <div class="drawer-footer">
+      <form method="dialog"><button class="btn">Cancel</button></form>
+      <button type="submit" form="invite-form" class="btn btn-primary">Send Invite</button>
+    </div>
+  </dialog>
+
+  <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    function showToast(title, desc, cls) {
+      const root = document.getElementById("toast-root");
+      const el = document.createElement("div");
+      el.className = "toast " + (cls || "toast-success");
+      el.innerHTML = '<div><div class="toast-title">' + title + '</div><div class="toast-desc">' + desc + '</div></div>';
+      root.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    document.getElementById("user-search").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll("#user-table-body tr").forEach((tr) => {
+        tr.style.display = tr.textContent.toLowerCase().includes(q) ? "" : "none";
+      });
+    });
+
+    document.getElementById("tpl-theme-btn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Status | LansCSS Top Navbar Template</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lans.min.css" />
+</head>
+<body>
+  <!-- Horizontal Top Navbar Layout (No Sidebar) -->
+  <header class="navbar">
+    <a href="../index.html" class="navbar-brand">
+      <img src="../favicon.svg" alt="LansCSS logo" width="30" height="30" />
+      <span>LansStatus</span>
+    </a>
+
+    <nav class="navbar-menu" aria-label="Primary">
+      <a href="./status.html" class="navbar-link active" aria-current="page">Overview</a>
+      <a href="#services" class="navbar-link">Services</a>
+      <a href="#incidents" class="navbar-link">Incidents</a>
+      <a href="../index.html" class="navbar-link">&larr; Main Docs</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <button type="button" id="tpl-theme-btn" class="btn btn-sm">Toggle Theme</button>
+      <a href="./analytics.html" class="btn btn-primary btn-sm">Analytics</a>
+    </div>
+  </header>
+
+  <main class="content" style="max-width: 1020px;">
+    <!-- Global Live Status Banner -->
+    <section class="card card-sheen">
+      <div class="card-body between flex-wrap">
+        <div class="row">
+          <div class="loader-pulse"><span></span></div>
+          <div>
+            <h1 style="font-size: var(--lans-text-xl);">All Systems Operational</h1>
+            <p class="text-sm text-muted">Live monitoring across 4 global regions. Updated every 30 seconds.</p>
+          </div>
+        </div>
+        <span class="badge badge-success badge-dot">99.98% Uptime</span>
+      </div>
+    </section>
+
+    <!-- Hairline Matrix SLA Summary -->
+    <section class="matrix-grid matrix-4">
+      <div class="matrix-cell" style="min-height: 120px;">
+        <span class="matrix-index">01 / API</span>
+        <div class="matrix-stage"><span class="stat-value">99.99%</span></div>
+        <div class="matrix-label"><span>30d Uptime</span><span class="badge badge-success">OK</span></div>
+      </div>
+      <div class="matrix-cell" style="min-height: 120px;">
+        <span class="matrix-index">02 / EDGE</span>
+        <div class="matrix-stage"><span class="stat-value">24 ms</span></div>
+        <div class="matrix-label"><span>Global P95</span><span class="badge badge-info">Fast</span></div>
+      </div>
+      <div class="matrix-cell" style="min-height: 120px;">
+        <span class="matrix-index">03 / QUEUE</span>
+        <div class="matrix-stage"><span class="stat-value">0</span></div>
+        <div class="matrix-label"><span>Failed Jobs</span><span class="badge badge-success">Clean</span></div>
+      </div>
+      <div class="matrix-cell" style="min-height: 120px;">
+        <span class="matrix-index">04 / AUTH</span>
+        <div class="matrix-stage"><span class="stat-value">100%</span></div>
+        <div class="matrix-label"><span>SSO Availability</span><span class="badge badge-success">OK</span></div>
+      </div>
+    </section>
+
+    <!-- Services List + Latency Chart -->
+    <section id="services" class="grid-main">
+      <div class="card">
+        <div class="card-header bordered">
+          <div>
+            <h2 class="card-title">Core Infrastructure</h2>
+            <p class="card-subtitle">Real-time health checks per component.</p>
+          </div>
+        </div>
+        <div class="list list-hover">
+          <div class="list-item">
+            <div class="list-content">
+              <div class="list-title">REST &amp; GraphQL API</div>
+              <div class="list-sub">us-east, eu-central, ap-southeast</div>
+            </div>
+            <span class="badge badge-success badge-dot">Operational</span>
+          </div>
+          <div class="list-item">
+            <div class="list-content">
+              <div class="list-title">CDN Asset Delivery</div>
+              <div class="list-sub">jsDelivr + GitHub Pages edge network</div>
+            </div>
+            <span class="badge badge-success badge-dot">Operational</span>
+          </div>
+          <div class="list-item">
+            <div class="list-content">
+              <div class="list-title">Webhook Dispatcher</div>
+              <div class="list-sub">Average delivery time 180 ms</div>
+            </div>
+            <span class="badge badge-success badge-dot">Operational</span>
+          </div>
+          <div class="list-item">
+            <div class="list-content">
+              <div class="list-title">Scheduled Backups</div>
+              <div class="list-sub">Last snapshot verified 42 mins ago</div>
+            </div>
+            <span class="badge badge-primary badge-dot">Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Latency Trend (ms)</h2>
+            <p class="card-subtitle">Last 6 hours P95</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="mini-bars">
+            <div class="mini-bar-col"><span class="mini-bar-val">26</span><div class="mini-bar" style="--h: 52%"></div><span class="mini-bar-label">05:00</span></div>
+            <div class="mini-bar-col"><span class="mini-bar-val">22</span><div class="mini-bar" style="--h: 44%"></div><span class="mini-bar-label">06:00</span></div>
+            <div class="mini-bar-col"><span class="mini-bar-val">31</span><div class="mini-bar" style="--h: 62%"></div><span class="mini-bar-label">07:00</span></div>
+            <div class="mini-bar-col"><span class="mini-bar-val">24</span><div class="mini-bar active" style="--h: 48%"></div><span class="mini-bar-label">08:00</span></div>
+            <div class="mini-bar-col"><span class="mini-bar-val">21</span><div class="mini-bar" style="--h: 42%"></div><span class="mini-bar-label">09:00</span></div>
+            <div class="mini-bar-col"><span class="mini-bar-val">24</span><div class="mini-bar" style="--h: 48%"></div><span class="mini-bar-label">Now</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Past Incident Accordion -->
+    <section id="incidents" class="stack">
+      <h2 style="font-size: var(--lans-text-lg);">Past Incidents</h2>
+      <div class="accordion-group">
+        <details class="accordion" open>
+          <summary>Dec 18, 2026 &bull; Elevated webhook latency in APAC (Resolved)</summary>
+          <div class="accordion-body">
+            Traffic was rerouted to the secondary Singapore cluster within 6 minutes. Zero webhook payloads were dropped and full throughput was restored at 14:18 UTC.
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>Dec 04, 2026 &bull; Scheduled Postgres minor upgrade (Completed)</summary>
+          <div class="accordion-body">
+            Zero-downtime failover completed cleanly with under 2 seconds of read-only maintenance window.
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("tpl-theme-btn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

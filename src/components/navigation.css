@@ -1,0 +1,317 @@
+@layer components {
+  /* ==========================================================================
+     Breadcrumb (.breadcrumb)
+     ========================================================================== */
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+  }
+
+  .breadcrumb > li,
+  .breadcrumb > a,
+  .breadcrumb > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .breadcrumb > :not(:first-child)::before {
+    content: "/";
+    color: var(--lans-text-subtle);
+    opacity: 0.7;
+  }
+
+  .breadcrumb.breadcrumb-chevron > :not(:first-child)::before {
+    content: "\203A";
+    font-size: 0.9rem;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--lans-primary-text);
+  }
+
+  .breadcrumb .active,
+  .breadcrumb [aria-current="page"] {
+    color: var(--lans-text);
+    font-weight: 600;
+  }
+
+  /* ==========================================================================
+     Zero-JS Accordion / Collapsible (<details class="accordion">)
+     ========================================================================== */
+  .accordion-group {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--lans-border);
+    border-radius: var(--lans-radius-lg);
+    background-color: var(--lans-surface);
+    overflow: hidden;
+  }
+
+  .accordion-group > .accordion {
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid var(--lans-border);
+  }
+
+  .accordion-group > .accordion:last-child {
+    border-bottom: 0;
+  }
+
+  .accordion {
+    border: 1px solid var(--lans-border);
+    border-radius: var(--lans-radius-md);
+    background-color: var(--lans-surface);
+    overflow: hidden;
+  }
+
+  .accordion > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lans-space-3);
+    padding: var(--lans-space-4);
+    font-size: var(--lans-text-sm);
+    font-weight: 600;
+    color: var(--lans-text);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--lans-transition);
+  }
+
+  .accordion > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accordion > summary:hover {
+    background-color: var(--lans-surface-subtle);
+  }
+
+  .accordion > summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 1.75px solid var(--lans-text-muted);
+    border-bottom: 1.75px solid var(--lans-text-muted);
+    transform: rotate(45deg);
+    transition: transform var(--lans-transition);
+    flex-shrink: 0;
+    margin-right: 2px;
+  }
+
+  .accordion[open] > summary::after {
+    transform: rotate(-135deg);
+  }
+
+  .accordion-body {
+    padding: 0 var(--lans-space-4) var(--lans-space-4);
+    font-size: var(--lans-text-sm);
+    color: var(--lans-text-muted);
+    line-height: 1.6;
+  }
+
+  /* Nested Sidebar Collapsible Menu */
+  .sidebar-collapse > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lans-space-2);
+    padding: 0.6rem var(--lans-space-3);
+    border-radius: var(--lans-radius-md);
+    font-size: var(--lans-text-sm);
+    font-weight: 500;
+    color: var(--lans-text-muted);
+    cursor: pointer;
+    transition: background-color var(--lans-transition), color var(--lans-transition);
+  }
+
+  .sidebar-collapse > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sidebar-collapse > summary:hover {
+    background-color: var(--lans-surface-subtle);
+    color: var(--lans-text);
+  }
+
+  .sidebar-collapse > summary::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--lans-transition);
+  }
+
+  .sidebar-collapse[open] > summary::after {
+    transform: rotate(45deg);
+  }
+
+  .sidebar-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 2px 0 4px var(--lans-space-4);
+    padding-left: var(--lans-space-3);
+    border-left: 1px solid var(--lans-border);
+  }
+
+  /* ==========================================================================
+     Steps / Wizard Progress (.steps)
+     ========================================================================== */
+  .steps {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    counter-reset: lans-step;
+  }
+
+  .step {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.45rem;
+    counter-increment: lans-step;
+  }
+
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: calc(50% + 18px);
+    right: calc(-50% + 18px);
+    height: 2px;
+    background-color: var(--lans-border);
+  }
+
+  .step.completed:not(:last-child)::after {
+    background-color: var(--lans-primary);
+  }
+
+  .step-dot {
+    position: relative;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--lans-radius-full);
+    border: 2px solid var(--lans-border-strong);
+    background-color: var(--lans-surface);
+    color: var(--lans-text-muted);
+    display: grid;
+    place-items: center;
+    font-size: var(--lans-text-xs);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    transition: background-color var(--lans-transition), border-color var(--lans-transition), color var(--lans-transition);
+  }
+
+  .step-dot:empty::before {
+    content: counter(lans-step);
+  }
+
+  .step.active .step-dot {
+    border-color: var(--lans-primary);
+    background-color: var(--lans-primary-soft);
+    color: var(--lans-primary-text);
+    box-shadow: var(--lans-ring);
+  }
+
+  .step.completed .step-dot {
+    border-color: var(--lans-primary);
+    background-color: var(--lans-primary);
+    color: var(--lans-on-accent);
+  }
+
+  .step.completed .step-dot:empty::before {
+    content: "\2713";
+  }
+
+  .step-label {
+    font-size: var(--lans-text-xs);
+    font-weight: 600;
+    color: var(--lans-text-muted);
+  }
+
+  .step.active .step-label,
+  .step.completed .step-label {
+    color: var(--lans-text);
+  }
+
+  .step-desc {
+    font-size: 0.7rem;
+    color: var(--lans-text-subtle);
+  }
+
+  /* ==========================================================================
+     Horizontal Top Navbar (.navbar) — Alternative to Sidebar Shell
+     ========================================================================== */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    min-height: var(--lans-topbar-height);
+    padding: var(--lans-space-3) var(--lans-space-6);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lans-space-4);
+    background-color: color-mix(in srgb, var(--lans-surface) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--lans-border);
+  }
+
+  .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lans-space-3);
+    font-size: var(--lans-text-lg);
+    font-weight: 700;
+    color: var(--lans-text);
+  }
+
+  .navbar-menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--lans-space-1);
+  }
+
+  .navbar-link {
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--lans-radius-md);
+    font-size: var(--lans-text-sm);
+    font-weight: 500;
+    color: var(--lans-text-muted);
+    transition: background-color var(--lans-transition), color var(--lans-transition);
+  }
+
+  .navbar-link:hover {
+    background-color: var(--lans-surface-subtle);
+    color: var(--lans-text);
+  }
+
+  .navbar-link.active,
+  .navbar-link[aria-current="page"] {
+    background-color: var(--lans-primary-soft);
+    color: var(--lans-primary-text);
+    font-weight: 600;
+  }
+
+  .navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--lans-space-2);
+  }
+}

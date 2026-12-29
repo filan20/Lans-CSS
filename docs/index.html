@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LansCSS | Soft Colorful Pure CSS for Dashboards</title>
-  <meta name="description" content="A lightweight (~5.8 KB gzipped), soft colorful pure CSS library for modern dashboards and admin interfaces." />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+  <title>LansCSS v2 | Soft Colorful Pure CSS for Dashboards</title>
+  <meta name="description" content="A lightweight (~13.9 KB gzipped), soft colorful pure CSS library for modern dashboards with micro-interactions, DataViz, AI loaders, drawers, command palette and 10 live templates." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./lans.min.css?v=2" />
-  <link rel="stylesheet" href="./docs.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./lans.min.css" />
+  <link rel="stylesheet" href="./docs.css" />
 </head>
 <body>
   <div class="app">
-    <!-- Pure-CSS Mobile Drawer Toggle (Zero JS required) -->
+    <!-- Pure CSS Mobile Drawer Toggle (Zero JS required) -->
     <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation" />
     <label for="sidebar-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
 
@@ -25,7 +25,7 @@
           <img src="./favicon.svg" alt="LansCSS logo" width="32" height="32" />
           <span>LansCSS</span>
         </a>
-        <span class="badge badge-primary">v0.1</span>
+        <span class="badge badge-primary">v0.2</span>
       </div>
 
       <nav class="sidebar-nav" aria-label="Dashboard Navigation">
@@ -41,7 +41,57 @@
         </div>
 
         <div class="sidebar-group">
-          <span class="sidebar-label">Components</span>
+          <span class="sidebar-label">New in v2</span>
+          <a href="#motion" class="nav-link">
+            <span>Motion Specimen</span>
+            <span class="badge badge-primary nav-badge">New</span>
+          </a>
+          <a href="#dataviz" class="nav-link">
+            <span>Pure CSS DataViz</span>
+          </a>
+          <a href="#loaders" class="nav-link">
+            <span>AI Loaders &amp; Skeletons</span>
+          </a>
+          <a href="#surfaces" class="nav-link">
+            <span>Surfaces &amp; Matrix</span>
+          </a>
+          <a href="#nav-forms" class="nav-link">
+            <span>Navigation &amp; Pro Forms</span>
+          </a>
+          <a href="#feed-feedback" class="nav-link">
+            <span>Timeline, Drawer &amp; Toast</span>
+          </a>
+          <a href="#pro-ui" class="nav-link">
+            <span>Chat, Mockups &amp; Pro UI</span>
+            <span class="badge badge-primary nav-badge">12</span>
+          </a>
+          <a href="#templates" class="nav-link">
+            <span>Page Templates</span>
+            <span class="badge badge-success nav-badge">10</span>
+          </a>
+        </div>
+
+        <div class="sidebar-group">
+          <span class="sidebar-label">Quick Links</span>
+          <details class="sidebar-collapse">
+            <summary>Live Templates (10)</summary>
+            <div class="sidebar-submenu">
+              <a href="./templates/users.html" class="nav-link">Users CRUD</a>
+              <a href="./templates/ai-console.html" class="nav-link">AI Console</a>
+              <a href="./templates/billing.html" class="nav-link">Billing &amp; Plans</a>
+              <a href="./templates/status.html" class="nav-link">System Status</a>
+              <a href="./templates/order-detail.html" class="nav-link">Order Detail</a>
+              <a href="./templates/kanban.html" class="nav-link">Kanban Board</a>
+              <a href="./templates/analytics.html" class="nav-link">Analytics &amp; Audit</a>
+              <a href="./templates/settings.html" class="nav-link">Workspace Settings</a>
+              <a href="./templates/auth.html" class="nav-link">Auth / Sign In</a>
+              <a href="./templates/404.html" class="nav-link">404 Error Page</a>
+            </div>
+          </details>
+        </div>
+
+        <div class="sidebar-group">
+          <span class="sidebar-label">Core Components</span>
           <a href="#orders" class="nav-link">
             <span>Data Table &amp; Progress</span>
           </a>
@@ -61,7 +111,7 @@
         <div class="between">
           <div>
             <div class="text-sm font-semibold">Pure CSS Kit</div>
-            <div class="text-xs text-muted">~5.8 KB gzipped</div>
+            <div class="text-xs text-muted">~13.9 KB gzipped</div>
           </div>
           <span class="badge badge-success badge-dot">MIT</span>
         </div>
@@ -80,23 +130,28 @@
               <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
           </label>
-          <span class="topbar-title">LansCSS Starter Dashboard</span>
+          <span class="topbar-title">LansCSS v2 Starter Dashboard</span>
         </div>
 
         <div class="topbar-right">
-          <div class="input-group" style="max-width: 220px;">
-            <span class="input-icon" aria-hidden="true">
+          <label class="search-expand" aria-label="Expandable quick search">
+            <span class="search-icon" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <circle cx="11" cy="11" r="7" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
             </span>
-            <input type="search" class="input" placeholder="Quick search..." aria-label="Quick search" />
-          </div>
+            <input type="search" placeholder="Search components..." />
+          </label>
+
+          <button type="button" id="open-cmd-btn" class="btn btn-sm" title="Open Command Palette">
+            <span>Command</span>
+            <span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>
+          </button>
 
           <button type="button" id="theme-toggle" class="btn btn-sm">Dark Mode</button>
           <a href="https://github.com/filan20/Lans-CSS" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
-          <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('quickstart-modal').showModal()">Quick Start</button>
+          <button type="button" class="btn btn-primary btn-sm btn-shine" onclick="document.getElementById('quickstart-modal').showModal()">Quick Start</button>
         </div>
       </header>
 
@@ -106,22 +161,22 @@
         <section id="overview" class="card docs-hero section-anchor">
           <div class="card-body">
             <div class="page-header">
-              <div class="page-header-text" style="max-width: 640px;">
+              <div class="page-header-text" style="max-width: 660px;">
                 <div class="row mb-2">
-                  <span class="badge badge-primary badge-dot">Pure CSS</span>
+                  <span class="badge badge-primary badge-dot">v0.2.0 Release</span>
                   <span class="badge badge-success">Zero JS Components</span>
-                  <span class="badge badge-info">5.8 KB gzip</span>
+                  <span class="badge badge-info">~13.9 KB gzip</span>
                 </div>
-                <h1>Soft Colorful Pure CSS for Modern Dashboards</h1>
+                <h1><span class="text-gradient">Soft Colorful Pure CSS</span> for Modern Dashboards</h1>
                 <p class="page-subtitle">
-                  Drop in one CSS file and build calm, comfortable and colorful admin interfaces without heavy frameworks.
-                  Powered by <code>@layer</code>, CSS Variables, <code>color-mix()</code>, Container Queries and native HTML overlays.
+                  Drop in one CSS file and build calm, comfortable and interactive admin interfaces without heavy frameworks.
+                  Version 2 adds tactile micro-interactions, pure CSS DataViz, AI thinking loaders, hairline matrix grids and theme presets.
                 </p>
               </div>
 
               <div class="page-actions">
-                <button type="button" id="copy-install-btn" class="btn btn-primary">Copy &lt;link&gt; Tag</button>
-                <a href="#customizer" class="btn btn-soft">Customize Theme</a>
+                <button type="button" id="copy-install-btn" class="btn btn-primary btn-pill btn-shine">Copy &lt;link&gt; Tag</button>
+                <a href="#motion" class="btn btn-soft btn-pill btn-arrow">Explore v2 <span class="arrow">&rarr;</span></a>
               </div>
             </div>
           </div>
@@ -129,7 +184,7 @@
 
         <!-- KPI Stat Cards -->
         <section class="grid-stats" aria-label="Key Metrics">
-          <article class="stat-card">
+          <article class="stat-card card-sheen">
             <div class="stat-top">
               <span class="stat-label">Active Users</span>
               <span class="stat-icon" aria-hidden="true">
@@ -148,7 +203,7 @@
             </div>
           </article>
 
-          <article class="stat-card">
+          <article class="stat-card card-sheen">
             <div class="stat-top">
               <span class="stat-label">Monthly Revenue</span>
               <span class="stat-icon stat-icon-success" aria-hidden="true">
@@ -165,7 +220,7 @@
             </div>
           </article>
 
-          <article class="stat-card">
+          <article class="stat-card card-sheen">
             <div class="stat-top">
               <span class="stat-label">Open Tickets</span>
               <span class="stat-icon stat-icon-warning" aria-hidden="true">
@@ -183,7 +238,7 @@
             </div>
           </article>
 
-          <article class="stat-card">
+          <article class="stat-card card-sheen">
             <div class="stat-top">
               <span class="stat-label">Avg. Response</span>
               <span class="stat-icon stat-icon-info" aria-hidden="true">
@@ -200,12 +255,12 @@
           </article>
         </section>
 
-        <!-- Live Theme Customizer -->
+        <!-- Live Theme Customizer v2 -->
         <section id="customizer" class="card section-anchor">
           <div class="card-header bordered">
             <div>
-              <h2 class="card-title">Live Theme Customizer</h2>
-              <p class="card-subtitle">Change 1 accent variable and watch every soft tint, focus ring and active state adapt automatically via <code>color-mix()</code>.</p>
+              <h2 class="card-title">Live Theme Customizer v2</h2>
+              <p class="card-subtitle">Switch presets, pick 1 accent variable and watch every tint, DataViz ring and AI loader adapt automatically via <code>color-mix()</code>.</p>
             </div>
             <button type="button" id="reset-theme-btn" class="btn btn-ghost btn-sm">Reset</button>
           </div>
@@ -221,6 +276,7 @@
                     <button type="button" class="swatch" data-color="#2563eb" style="background:#2563eb" title="Soft Blue" aria-label="Soft Blue"></button>
                     <button type="button" class="swatch" data-color="#10b981" style="background:#10b981" title="Soft Emerald" aria-label="Soft Emerald"></button>
                     <button type="button" class="swatch" data-color="#f59e0b" style="background:#f59e0b" title="Warm Amber" aria-label="Warm Amber"></button>
+                    <button type="button" class="swatch" data-color="#e04f26" style="background:#e04f26" title="Specimen Vermilion" aria-label="Specimen Vermilion"></button>
                     <button type="button" class="swatch" data-color="#f43f5e" style="background:#f43f5e" title="Soft Rose" aria-label="Soft Rose"></button>
                     <label class="color-picker-wrap">
                       <input type="color" id="custom-primary" value="#0d9488" />
@@ -229,12 +285,21 @@
                   </div>
                 </div>
 
-                <div class="grid-2">
+                <div class="grid-3">
                   <div class="field">
-                    <label for="radius-preset" class="label">Corner Softness</label>
+                    <label for="theme-preset" class="label">Theme Preset</label>
+                    <select id="theme-preset" class="select">
+                      <option value="default" selected>Neutral Grey</option>
+                      <option value="paper">Warm Paper</option>
+                      <option value="contrast">High Contrast</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="radius-preset" class="label">Corners</label>
                     <select id="radius-preset" class="select">
                       <option value="compact">Compact (6px)</option>
-                      <option value="soft" selected>Soft Default (10px)</option>
+                      <option value="soft" selected>Soft (10px)</option>
                       <option value="pillowy">Pillowy (14px)</option>
                     </select>
                   </div>
@@ -258,6 +323,948 @@
                 <pre id="customizer-css" class="docs-code"></pre>
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             v2 SPECIMEN 01: MOTION & TACTILE CONTROLS
+             ================================================================ -->
+        <section id="motion" class="stack section-anchor">
+          <div class="page-header">
+            <div class="page-header-text">
+              <div class="row">
+                <h2>Motion &amp; Tactile Controls</h2>
+                <span class="badge badge-primary">SPECIMEN / 01</span>
+              </div>
+              <p class="page-subtitle">Hover or click each cell to test tactile pure CSS feedback. Click any class pill to copy it.</p>
+            </div>
+          </div>
+
+          <div class="matrix-grid matrix-4">
+            <div class="matrix-cell">
+              <span class="matrix-index">01</span>
+              <div class="matrix-stage">
+                <button type="button" class="btn btn-primary btn-pill btn-press">Press Down</button>
+              </div>
+              <div class="matrix-label">
+                <span>Press Down</span>
+                <button type="button" class="copy-pill" data-copy="btn btn-primary btn-pill btn-press">.btn-press</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">02</span>
+              <div class="matrix-stage">
+                <button type="button" class="btn btn-primary btn-pill btn-shine">Shine Sweep</button>
+              </div>
+              <div class="matrix-label">
+                <span>Diagonal Shine</span>
+                <button type="button" class="copy-pill" data-copy="btn btn-primary btn-pill btn-shine">.btn-shine</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">03</span>
+              <div class="matrix-stage">
+                <button type="button" class="btn btn-pill btn-sweep">Fill Sweep</button>
+              </div>
+              <div class="matrix-label">
+                <span>Fill Sweep</span>
+                <button type="button" class="copy-pill" data-copy="btn btn-pill btn-sweep">.btn-sweep</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">04</span>
+              <div class="matrix-stage">
+                <button type="button" class="btn btn-primary btn-pill btn-echo">Echo Ring</button>
+              </div>
+              <div class="matrix-label">
+                <span>Echo Ring</span>
+                <button type="button" class="copy-pill" data-copy="btn btn-primary btn-pill btn-echo">.btn-echo</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">05</span>
+              <div class="matrix-stage">
+                <button type="button" class="btn btn-soft btn-pill btn-arrow">Continue <span class="arrow">&rarr;</span></button>
+              </div>
+              <div class="matrix-label">
+                <span>Arrow Slide</span>
+                <button type="button" class="copy-pill" data-copy="btn btn-soft btn-pill btn-arrow">.btn-arrow</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">06</span>
+              <div class="matrix-stage">
+                <span class="kbd-group">
+                  <kbd class="kbd">Ctrl</kbd>
+                  <kbd class="kbd kbd-accent">K</kbd>
+                </span>
+              </div>
+              <div class="matrix-label">
+                <span>3D Keycaps</span>
+                <button type="button" class="copy-pill" data-copy="kbd kbd-accent">.kbd</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">07</span>
+              <div class="matrix-stage">
+                <div class="stepper">
+                  <button type="button" id="demo-stepper-dec" class="stepper-btn" aria-label="Decrease">&minus;</button>
+                  <span id="demo-stepper-val" class="stepper-value">3</span>
+                  <button type="button" id="demo-stepper-inc" class="stepper-btn stepper-btn-accent" aria-label="Increase">+</button>
+                </div>
+              </div>
+              <div class="matrix-label">
+                <span>Pill Stepper</span>
+                <button type="button" class="copy-pill" data-copy="stepper">.stepper</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">08</span>
+              <div class="matrix-stage">
+                <button type="button" class="btn btn-soft-danger btn-pill btn-shake">Click Shake</button>
+              </div>
+              <div class="matrix-label">
+                <span>Error Shake</span>
+                <button type="button" class="copy-pill" data-copy="btn btn-soft-danger btn-pill btn-shake">.btn-shake</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual-Tone Icon Micro-Animations Row -->
+          <div class="card">
+            <div class="card-body between flex-wrap">
+              <div>
+                <div class="text-sm font-semibold">Dual-Tone Icon Micro-Animations</div>
+                <div class="text-xs text-muted">Hover each button to trigger subtle CSS icon motion with accent highlights.</div>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-sm">
+                  <svg class="icon-wiggle icon-accent" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                  Wiggle
+                </button>
+                <button type="button" class="btn btn-sm">
+                  <svg class="icon-spin-once icon-accent" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <polyline points="23 4 23 10 17 10" />
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                  </svg>
+                  Refresh
+                </button>
+                <button type="button" class="btn btn-sm">
+                  <svg class="icon-bounce icon-accent" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Download
+                </button>
+                <button type="button" class="btn btn-sm">
+                  <svg class="icon-launch icon-accent" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                  Send
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             v2 SPECIMEN 02: PURE CSS DATAVIZ & RICH KPI
+             ================================================================ -->
+        <section id="dataviz" class="stack section-anchor">
+          <div class="page-header">
+            <div class="page-header-text">
+              <div class="row">
+                <h2>Pure CSS DataViz &amp; KPI Widgets</h2>
+                <span class="badge badge-primary">SPECIMEN / 02</span>
+              </div>
+              <p class="page-subtitle">Lightweight dashboard charts and gauges powered solely by CSS variables like <code>--value</code> and <code>--h</code>.</p>
+            </div>
+          </div>
+
+          <div class="matrix-grid matrix-3">
+            <div class="matrix-cell">
+              <span class="matrix-index">01</span>
+              <div class="matrix-stage">
+                <div class="row">
+                  <div class="ring" style="--value: 74"><span class="ring-value">74%</span></div>
+                  <div class="ring ring-sm ring-success" style="--value: 92"><span class="ring-value">92%</span></div>
+                </div>
+              </div>
+              <div class="matrix-label">
+                <span>Circular Ring</span>
+                <button type="button" class="copy-pill" data-copy="ring">.ring</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">02</span>
+              <div class="matrix-stage">
+                <div class="gauge" style="--value: 68">
+                  <span class="gauge-value">68%</span>
+                  <span class="gauge-label">CPU Load</span>
+                </div>
+              </div>
+              <div class="matrix-label">
+                <span>Semicircular Gauge</span>
+                <button type="button" class="copy-pill" data-copy="gauge">.gauge</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">03</span>
+              <div class="matrix-stage w-full">
+                <div class="mini-bars w-full">
+                  <div class="mini-bar-col"><span class="mini-bar-val">24</span><div class="mini-bar" style="--h: 38%"></div><span class="mini-bar-label">Mon</span></div>
+                  <div class="mini-bar-col"><span class="mini-bar-val">41</span><div class="mini-bar" style="--h: 64%"></div><span class="mini-bar-label">Tue</span></div>
+                  <div class="mini-bar-col"><span class="mini-bar-val">35</span><div class="mini-bar" style="--h: 54%"></div><span class="mini-bar-label">Wed</span></div>
+                  <div class="mini-bar-col"><span class="mini-bar-val">62</span><div class="mini-bar active" style="--h: 96%"></div><span class="mini-bar-label">Thu</span></div>
+                  <div class="mini-bar-col"><span class="mini-bar-val">49</span><div class="mini-bar" style="--h: 76%"></div><span class="mini-bar-label">Fri</span></div>
+                </div>
+              </div>
+              <div class="matrix-label">
+                <span>Mini Bar Chart</span>
+                <button type="button" class="copy-pill" data-copy="mini-bars">.mini-bars</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">04</span>
+              <div class="matrix-stage w-full">
+                <div class="stack w-full">
+                  <div class="between text-xs">
+                    <span class="font-semibold">Storage Quota</span>
+                    <span class="text-muted tabular-nums">78 / 100 GB</span>
+                  </div>
+                  <div class="meter-bar">
+                    <div class="meter-seg" style="--w: 42%"></div>
+                    <div class="meter-seg info" style="--w: 22%"></div>
+                    <div class="meter-seg warning" style="--w: 14%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="matrix-label">
+                <span>Segmented Meter</span>
+                <button type="button" class="copy-pill" data-copy="meter-bar">.meter-bar</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">05</span>
+              <div class="matrix-stage">
+                <div class="digit-group" aria-label="2,489">
+                  <span class="digit-tile">2</span>
+                  <span class="digit-sep">,</span>
+                  <span class="digit-tile">4</span>
+                  <span class="digit-tile">8</span>
+                  <span class="digit-tile digit-tile-accent">9</span>
+                </div>
+              </div>
+              <div class="matrix-label">
+                <span>Split-Flap Digits</span>
+                <button type="button" class="copy-pill" data-copy="digit-group">.digit-group</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">06</span>
+              <div class="matrix-stage">
+                <div class="stack items-center">
+                  <div class="metric-compare">
+                    <span class="metric-old">$29</span>
+                    <span class="metric-new">$19</span>
+                    <span class="stat-trend up">-34%</span>
+                  </div>
+                  <div class="rating">
+                    <span class="rating-score">4.0</span>
+                    <div class="rating-pips" aria-label="4 out of 5">
+                      <span class="rating-pip filled"></span>
+                      <span class="rating-pip filled"></span>
+                      <span class="rating-pip filled"></span>
+                      <span class="rating-pip filled"></span>
+                      <span class="rating-pip"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="matrix-label">
+                <span>Compare &amp; Rating</span>
+                <button type="button" class="copy-pill" data-copy="metric-compare">.metric-compare</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             v2 SPECIMEN 03: AI LOADERS, SKELETONS & ASYNC STATES
+             ================================================================ -->
+        <section id="loaders" class="stack section-anchor">
+          <div class="page-header">
+            <div class="page-header-text">
+              <div class="row">
+                <h2>AI States, Loaders &amp; Skeletons</h2>
+                <span class="badge badge-primary">SPECIMEN / 03</span>
+              </div>
+              <p class="page-subtitle">10 pure CSS loading and AI thinking states that respect <code>prefers-reduced-motion</code>.</p>
+            </div>
+          </div>
+
+          <div class="matrix-grid">
+            <div class="matrix-cell">
+              <span class="matrix-index">01</span>
+              <div class="matrix-stage">
+                <div class="loader-pulse" aria-label="Loading"><span></span></div>
+              </div>
+              <div class="matrix-label">
+                <span>Pulse Core</span>
+                <button type="button" class="copy-pill" data-copy="loader-pulse">.loader-pulse</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">02</span>
+              <div class="matrix-stage">
+                <div class="loader-stream" aria-label="Streaming tokens"><span></span><span></span><span></span></div>
+              </div>
+              <div class="matrix-label">
+                <span>Token Stream</span>
+                <button type="button" class="copy-pill" data-copy="loader-stream">.loader-stream</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">03</span>
+              <div class="matrix-stage">
+                <div class="loader-wave" aria-label="Audio waveform"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="matrix-label">
+                <span>Waveform</span>
+                <button type="button" class="copy-pill" data-copy="loader-wave">.loader-wave</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">04</span>
+              <div class="matrix-stage">
+                <div class="loader-radar" aria-label="Scanning"></div>
+              </div>
+              <div class="matrix-label">
+                <span>Radar Sweep</span>
+                <button type="button" class="copy-pill" data-copy="loader-radar">.loader-radar</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">05</span>
+              <div class="matrix-stage">
+                <div class="loader-dots" aria-label="Thinking"><span></span><span></span><span></span></div>
+              </div>
+              <div class="matrix-label">
+                <span>Elastic Dots</span>
+                <button type="button" class="copy-pill" data-copy="loader-dots">.loader-dots</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">06</span>
+              <div class="matrix-stage">
+                <div class="loader-grid" aria-label="Processing"><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="matrix-label">
+                <span>Folding Grid</span>
+                <button type="button" class="copy-pill" data-copy="loader-grid">.loader-grid</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">07</span>
+              <div class="matrix-stage">
+                <div class="loader-dial" aria-label="Loading spinner"></div>
+              </div>
+              <div class="matrix-label">
+                <span>Phase Dial</span>
+                <button type="button" class="copy-pill" data-copy="loader-dial">.loader-dial</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">08</span>
+              <div class="matrix-stage">
+                <div class="loader-cursor" aria-label="Terminal prompt"></div>
+              </div>
+              <div class="matrix-label">
+                <span>Type Cursor</span>
+                <button type="button" class="copy-pill" data-copy="loader-cursor">.loader-cursor</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">09</span>
+              <div class="matrix-stage">
+                <div class="focus-frame">
+                  <span class="text-xs font-mono font-semibold">READY</span>
+                </div>
+              </div>
+              <div class="matrix-label">
+                <span>Focus Frame</span>
+                <button type="button" class="copy-pill" data-copy="focus-frame">.focus-frame</button>
+              </div>
+            </div>
+
+            <div class="matrix-cell">
+              <span class="matrix-index">10</span>
+              <div class="matrix-stage w-full">
+                <div class="skeleton-card w-full">
+                  <div class="skeleton skeleton-line"></div>
+                  <div class="skeleton skeleton-line md"></div>
+                  <div class="skeleton skeleton-line sm"></div>
+                </div>
+              </div>
+              <div class="matrix-label">
+                <span>Shimmer Bar</span>
+                <button type="button" class="copy-pill" data-copy="skeleton-card">.skeleton-card</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             v2 SPECIMEN 04: SURFACES, REEDED GLASS & PATCH BADGES
+             ================================================================ -->
+        <section id="surfaces" class="grid-2 section-anchor">
+          <div class="reeded-demo">
+            <div class="glass-reeded" style="padding: var(--lans-space-5); border-radius: var(--lans-radius-md);">
+              <div class="row mb-2">
+                <span class="badge badge-patch">PATCH</span>
+                <span class="badge badge-patch badge-primary">REEDED GLASS</span>
+              </div>
+              <h3 class="mb-2">Reeded Glass &amp; Stitched Patch</h3>
+              <p class="text-sm text-muted">Vertical ribbed glass distortion with <code>.glass-reeded</code> and tactile dashed badges with <code>.badge-patch</code>.</p>
+            </div>
+          </div>
+
+          <div class="card card-view card-sheen surface-emboss">
+            <span class="view-pill">View &rarr;</span>
+            <div class="card-body stack">
+              <span class="badge badge-primary" style="width: fit-content;">Hover Card</span>
+              <h3>Card Sheen &amp; Floating View Pill</h3>
+              <p class="text-sm text-muted">Combine <code>.card-view</code>, <code>.card-sheen</code> and <code>.surface-emboss</code> for crisp interactive dashboard preview tiles.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             v2 SECTION 05: NAVIGATION & ADVANCED FORMS (Bulma/Materialize inspired)
+             ================================================================ -->
+        <section id="nav-forms" class="stack section-anchor">
+          <div class="page-header">
+            <div class="page-header-text">
+              <div class="row">
+                <h2>Navigation &amp; Pro Forms</h2>
+                <span class="badge badge-primary">v2 ADDITIONS</span>
+              </div>
+              <p class="page-subtitle">Breadcrumbs, zero JS accordions, wizard steps, floating labels, input addons, range sliders, chips and dropzones.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header bordered">
+                <div>
+                  <h3 class="card-title">Breadcrumb, Steps &amp; Accordion</h3>
+                  <p class="card-subtitle">Zero JS navigation hierarchy and collapsible panels.</p>
+                </div>
+              </div>
+              <div class="card-body stack">
+                <nav class="breadcrumb breadcrumb-chevron" aria-label="Demo Breadcrumb">
+                  <a href="#overview">Dashboard</a>
+                  <a href="#nav-forms">Workspace</a>
+                  <span class="active" aria-current="page">Configuration</span>
+                </nav>
+
+                <hr />
+
+                <div class="steps">
+                  <div class="step completed"><span class="step-dot"></span><span class="step-label">Account</span></div>
+                  <div class="step active"><span class="step-dot"></span><span class="step-label">Setup</span></div>
+                  <div class="step"><span class="step-dot"></span><span class="step-label">Launch</span></div>
+                </div>
+
+                <div class="accordion-group">
+                  <details class="accordion" open>
+                    <summary>How does LansCSS stay zero JS?</summary>
+                    <div class="accordion-body">It relies on native HTML primitives like <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>, <code>popover</code> and modern CSS selectors like <code>:has()</code>.</div>
+                  </details>
+                  <details class="accordion">
+                    <summary>Can I override styles safely?</summary>
+                    <div class="accordion-body">Yes. Everything sits inside <code>@layer</code> blocks so unlayered CSS in your project always takes priority.</div>
+                  </details>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header bordered">
+                <div>
+                  <h3 class="card-title">Floating Labels, Addons, Range &amp; Chips</h3>
+                  <p class="card-subtitle">Complete pure CSS form controls inspired by Materialize and Bulma.</p>
+                </div>
+              </div>
+              <div class="card-body stack">
+                <div class="grid-2">
+                  <div class="floating-field">
+                    <input id="demo-float-1" type="text" class="input" value="Lans Studio" placeholder=" " />
+                    <label for="demo-float-1">Project Name</label>
+                  </div>
+                  <div class="floating-field">
+                    <input id="demo-float-2" type="email" class="input" placeholder=" " />
+                    <label for="demo-float-2">Team Email</label>
+                  </div>
+                </div>
+
+                <div class="input-addon">
+                  <span class="addon">https://</span>
+                  <input type="text" class="input" value="dashboard.lanscss" aria-label="Domain" />
+                  <span class="addon">.dev</span>
+                </div>
+
+                <div class="field">
+                  <div class="between text-xs">
+                    <span class="font-semibold">Rate Limit</span>
+                    <span class="text-muted font-mono">65%</span>
+                  </div>
+                  <input type="range" class="range" value="65" aria-label="Rate Limit" />
+                </div>
+
+                <div class="chip-group">
+                  <span class="chip chip-primary">Active <button type="button" class="chip-close" onclick="this.parentElement.remove()" aria-label="Remove">&times;</button></span>
+                  <span class="chip chip-success">Verified <button type="button" class="chip-close" onclick="this.parentElement.remove()" aria-label="Remove">&times;</button></span>
+                  <span class="chip"><span class="avatar avatar-sm">AR</span> Alya <button type="button" class="chip-close" onclick="this.parentElement.remove()" aria-label="Remove">&times;</button></span>
+                </div>
+
+                <label class="file-drop" style="padding: var(--lans-space-4);">
+                  <input type="file" />
+                  <span class="file-drop-title">Drop files here or click to upload</span>
+                  <span class="file-drop-hint">Pure CSS .file-drop zone</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             v2 SECTION 06: TIMELINE, LIST GROUP, DRAWER, TOAST & CALLOUT
+             ================================================================ -->
+        <section id="feed-feedback" class="stack section-anchor">
+          <div class="page-header">
+            <div class="page-header-text">
+              <div class="row">
+                <h2>Timeline, Lists, Drawer &amp; Toast</h2>
+                <span class="badge badge-primary">v2 ADDITIONS</span>
+              </div>
+              <p class="page-subtitle">Activity feeds, collection lists, key-value metadata, callouts, slide-over drawers, toasts and floating action buttons.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('demo-drawer').showModal()">Open Slide-Over Drawer</button>
+              <button type="button" id="demo-toast-btn" class="btn btn-soft btn-sm">Trigger Toast</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header bordered">
+                <h3 class="card-title">Audit Timeline</h3>
+                <span class="badge badge-success badge-dot">Live</span>
+              </div>
+              <div class="card-body">
+                <div class="timeline">
+                  <div class="timeline-item">
+                    <span class="timeline-dot success"></span>
+                    <span class="timeline-time">Just now</span>
+                    <div class="timeline-title">LansCSS v0.2.0 built cleanly</div>
+                    <div class="timeline-desc">Added 15 modular pure CSS components at ~12.2 KB gzipped.</div>
+                  </div>
+                  <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-time">18 mins ago</span>
+                    <div class="timeline-title">Theme presets configured</div>
+                    <div class="timeline-desc">Added Warm Paper and High Contrast alongside Neutral Grey.</div>
+                  </div>
+                  <div class="timeline-item">
+                    <span class="timeline-dot warning"></span>
+                    <span class="timeline-time">2 hours ago</span>
+                    <div class="timeline-title">Templates published</div>
+                    <div class="timeline-desc">Auth, Analytics and Settings templates ready for copy-paste.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="callout callout-primary">
+                <div class="callout-header">
+                  <span>Callout Message Box</span>
+                  <span class="badge badge-primary">.callout</span>
+                </div>
+                <div class="callout-body">
+                  Structured header and body containers for notices, release summaries or onboarding tips.
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-body stack">
+                  <div class="divider">List Group &amp; Inline FAB</div>
+                  <div class="list list-hover">
+                    <div class="list-item">
+                      <span class="avatar avatar-success">LS</span>
+                      <div class="list-content">
+                        <div class="list-title">LansCSS Production CDN</div>
+                        <div class="list-sub">jsDelivr + GitHub Pages</div>
+                      </div>
+                      <span class="list-meta">12.2 KB</span>
+                    </div>
+                    <div class="list-item">
+                      <span class="avatar avatar-info">UI</span>
+                      <div class="list-content">
+                        <div class="list-title">Interactive Drawer &amp; Toast</div>
+                        <div class="list-sub">Native &lt;dialog class="drawer"&gt;</div>
+                      </div>
+                      <button type="button" class="fab fab-inline" style="width:36px;height:36px;font-size:1rem;" onclick="document.getElementById('demo-drawer').showModal()" title="Open Drawer">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             v2 SECTION 07: CHAT, MOCKUPS, SELECTION CARDS & PRO UI (12 ELEMENTS)
+             ================================================================ -->
+        <section id="pro-ui" class="stack section-anchor">
+          <div class="page-header">
+            <div class="page-header-text">
+              <div class="row">
+                <h2>Chat, Mockups &amp; Pro Dashboard UI</h2>
+                <span class="badge badge-primary">12 NEW ELEMENTS</span>
+              </div>
+              <p class="page-subtitle">Pure CSS additions inspired by daisyUI and Tabler: chat bubbles, terminal mockups, selection cards, status strips, ribbons, swap toggles, dock, carousel, star rating and Ctrl+K command palette.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('cmd-palette').showModal()">Open Command Palette</button>
+            </div>
+          </div>
+
+          <!-- Row 1: Chat Bubbles + Terminal & Window Mockups -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header bordered">
+                <div>
+                  <h3 class="card-title">Chat Bubbles</h3>
+                  <p class="card-subtitle">Clean messaging layout for support inboxes and AI threads.</p>
+                </div>
+                <span class="badge badge-success badge-dot">Online</span>
+              </div>
+              <div class="card-body">
+                <div class="chat-list">
+                  <div class="chat chat-start">
+                    <div class="avatar-wrap">
+                      <span class="avatar avatar-info">DK</span>
+                      <span class="avatar-dot"></span>
+                    </div>
+                    <div class="chat-body">
+                      <div class="chat-header">Dimas <span class="chat-time">10:12</span></div>
+                      <div class="chat-bubble">Does LansCSS v2 need any JavaScript for drawers or tabs?</div>
+                    </div>
+                  </div>
+
+                  <div class="chat chat-end">
+                    <div class="avatar-wrap">
+                      <span class="avatar">AR</span>
+                      <span class="avatar-dot"></span>
+                    </div>
+                    <div class="chat-body">
+                      <div class="chat-header">Alya <span class="chat-time">10:13</span></div>
+                      <div class="chat-bubble">Zero JS! Everything uses native HTML dialogs, details and modern CSS.</div>
+                      <div class="chat-footer">Delivered</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="mockup-code">
+                <pre data-prefix="$"><code>npm install lanscss</code></pre>
+                <pre data-prefix=">"><code>Bundling 17 pure CSS modules...</code></pre>
+                <pre data-prefix="✓" class="highlight"><code>dist/lans.min.css ready (13.9 KB gzipped)</code></pre>
+              </div>
+
+              <div class="mockup-window">
+                <div class="mockup-window-bar between">
+                  <span class="mockup-dots"><span></span><span></span><span></span></span>
+                  <span class="font-mono">https://filan20.github.io/Lans-CSS/</span>
+                  <span class="badge badge-success">200 OK</span>
+                </div>
+                <div class="mockup-window-body between flex-wrap">
+                  <div>
+                    <div class="text-sm font-semibold">Window Preview Frame</div>
+                    <div class="text-xs text-muted">Great for landing banners and API previews.</div>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-sm is-loading">Deploying</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Selection Cards + Fieldset + Interactive Star Rating + Swap & Indicators -->
+          <div class="grid-2">
+            <fieldset class="fieldset" style="background-color: var(--lans-surface);">
+              <legend>Selection Cards &amp; Star Rating</legend>
+              <div class="grid-2">
+                <label class="select-card">
+                  <input type="radio" name="plan-pick" checked />
+                  <div class="select-card-body">
+                    <span class="select-card-title">Pro Team</span>
+                    <span class="select-card-desc">Up to 25 seats &bull; $39/mo</span>
+                  </div>
+                </label>
+
+                <label class="select-card">
+                  <input type="radio" name="plan-pick" />
+                  <div class="select-card-body">
+                    <span class="select-card-title">Enterprise</span>
+                    <span class="select-card-desc">Unlimited seats &bull; Custom SLA</span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="between flex-wrap">
+                <div>
+                  <div class="text-sm font-semibold">Rate LansCSS v2</div>
+                  <div class="text-xs text-muted">Hover or click a star (100% pure CSS)</div>
+                </div>
+                <div class="star-rating" aria-label="Star Rating">
+                  <input type="radio" id="star5" name="demo-star" value="5" checked /><label for="star5" title="5 stars">&#9733;</label>
+                  <input type="radio" id="star4" name="demo-star" value="4" /><label for="star4" title="4 stars">&#9733;</label>
+                  <input type="radio" id="star3" name="demo-star" value="3" /><label for="star3" title="3 stars">&#9733;</label>
+                  <input type="radio" id="star2" name="demo-star" value="2" /><label for="star2" title="2 stars">&#9733;</label>
+                  <input type="radio" id="star1" name="demo-star" value="1" /><label for="star1" title="1 star">&#9733;</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="card">
+              <div class="card-header bordered">
+                <div>
+                  <h3 class="card-title">Status Avatars, Indicators, Swap &amp; Dock</h3>
+                  <p class="card-subtitle">Click the Swap button to toggle states purely in CSS.</p>
+                </div>
+              </div>
+              <div class="card-body stack">
+                <div class="row gap-4">
+                  <div class="avatar-wrap"><span class="avatar">AR</span><span class="avatar-dot" title="Online"></span></div>
+                  <div class="avatar-wrap"><span class="avatar avatar-warning">DK</span><span class="avatar-dot away" title="Away"></span></div>
+                  <div class="avatar-wrap"><span class="avatar avatar-danger">RB</span><span class="avatar-dot busy" title="Busy"></span></div>
+
+                  <span class="indicator">
+                    <button type="button" class="btn btn-sm">Alerts</button>
+                    <span class="indicator-badge">4</span>
+                  </span>
+
+                  <label class="swap swap-rotate btn btn-soft btn-sm" title="Click to swap">
+                    <input type="checkbox" />
+                    <span class="swap-off">&#9788; Sun</span>
+                    <span class="swap-on">&#9790; Moon</span>
+                  </label>
+                </div>
+
+                <div class="divider">Mobile Bottom Dock</div>
+
+                <div class="flex justify-end" style="justify-content: center;">
+                  <nav class="dock dock-inline" aria-label="Demo Dock">
+                    <a href="#overview" class="dock-item active">Home</a>
+                    <a href="#dataviz" class="dock-item">Stats</a>
+                    <a href="#pro-ui" class="dock-item">Inbox</a>
+                    <a href="#templates" class="dock-item">Pages</a>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Status Strip, Ribbon, Card Stack & Scroll-Snap Carousel -->
+          <div class="grid-3">
+            <article class="card card-status-top success">
+              <span class="ribbon success">PRO</span>
+              <div class="card-body stack">
+                <span class="text-xs font-mono text-muted">.card-status-top + .ribbon</span>
+                <h3>Status Strip &amp; Ribbon</h3>
+                <p class="text-sm text-muted">Top or left status bars highlight priority cards instantly.</p>
+              </div>
+            </article>
+
+            <div class="card-stack">
+              <article class="card card-status-start">
+                <div class="card-body stack">
+                  <span class="badge badge-primary" style="width: fit-content;">1 of 3 queued</span>
+                  <h3>Stacked Notification Deck</h3>
+                  <p class="text-xs text-muted">Hover to peek at queued cards beneath with <code>.card-stack</code>.</p>
+                </div>
+              </article>
+              <article class="card"><div class="card-body"></div></article>
+              <article class="card"><div class="card-body"></div></article>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Scroll-Snap Carousel</h3>
+                <span class="text-xs text-muted">Swipe &rarr;</span>
+              </div>
+              <div class="card-body">
+                <div class="carousel">
+                  <div class="carousel-item card" style="background: var(--lans-surface-subtle);">
+                    <div class="card-body">
+                      <span class="badge badge-primary mb-2">Slide 01</span>
+                      <div class="text-sm font-semibold">Zero JS Snap</div>
+                      <div class="text-xs text-muted">Scroll horizontally cleanly.</div>
+                    </div>
+                  </div>
+                  <div class="carousel-item card" style="background: var(--lans-surface-subtle);">
+                    <div class="card-body">
+                      <span class="badge badge-success mb-2">Slide 02</span>
+                      <div class="text-sm font-semibold">Touch Friendly</div>
+                      <div class="text-xs text-muted">Native momentum scrolling.</div>
+                    </div>
+                  </div>
+                  <div class="carousel-item card" style="background: var(--lans-surface-subtle);">
+                    <div class="card-body">
+                      <span class="badge badge-info mb-2">Slide 03</span>
+                      <div class="text-sm font-semibold">Responsive Width</div>
+                      <div class="text-xs text-muted">Adapts smoothly on mobile.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             v2 SECTION 08: READY-TO-USE TEMPLATES
+             ================================================================ -->
+        <section id="templates" class="stack section-anchor">
+          <div class="page-header">
+            <div class="page-header-text">
+              <div class="row">
+                <h2>Ready-to-Use Page Templates</h2>
+                <span class="badge badge-success">10 LIVE PAGES</span>
+              </div>
+              <p class="page-subtitle">Full multi-component pages built exclusively with LansCSS. Open any template to preview and copy.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <a href="./templates/users.html" class="card card-view card-sheen card-hover">
+              <span class="view-pill">Open &rarr;</span>
+              <div class="card-body stack">
+                <span class="badge badge-primary" style="width: fit-content;">Template 01</span>
+                <h3>Users CRUD Directory</h3>
+                <p class="text-sm text-muted">Expandable search, filter chips, sticky table, bulk checkboxes, invite drawer, FAB and live toasts.</p>
+              </div>
+            </a>
+
+            <a href="./templates/ai-console.html" class="card card-view card-sheen card-hover">
+              <span class="view-pill">Open &rarr;</span>
+              <div class="card-body stack">
+                <span class="badge badge-primary" style="width: fit-content;">Template 02</span>
+                <h3>AI Prompt Console</h3>
+                <p class="text-sm text-muted">Prose output, live AI loaders (stream, pulse, wave, cursor), focus frame, range slider and stepper controls.</p>
+              </div>
+            </a>
+
+            <a href="./templates/billing.html" class="card card-view card-sheen card-hover">
+              <span class="view-pill">Open &rarr;</span>
+              <div class="card-body stack">
+                <span class="badge badge-warning" style="width: fit-content;">Template 03</span>
+                <h3>Billing &amp; Subscription</h3>
+                <p class="text-sm text-muted">Plan comparison with metric-compare, monthly quota ring, segmented meter, warning callout and invoice history.</p>
+              </div>
+            </a>
+
+            <a href="./templates/status.html" class="card card-view card-sheen card-hover">
+              <span class="view-pill">Open &rarr;</span>
+              <div class="card-body stack">
+                <span class="badge badge-success" style="width: fit-content;">Template 04</span>
+                <h3>System Status (Top Navbar)</h3>
+                <p class="text-sm text-muted">Horizontal navbar layout without a sidebar, hairline SLA matrix, latency mini bars and incident accordions.</p>
+              </div>
+            </a>
+
+            <a href="./templates/order-detail.html" class="card card-view card-sheen card-hover">
+              <span class="view-pill">Open &rarr;</span>
+              <div class="card-body stack">
+                <span class="badge badge-info" style="width: fit-content;">Template 05</span>
+                <h3>Order &amp; Shipment Detail</h3>
+                <p class="text-sm text-muted">Breadcrumb, 4-step fulfillment tracker, line items table, customer metadata grid and logistics timeline.</p>
+              </div>
+            </a>
+
+            <a href="./templates/kanban.html" class="card card-view card-sheen card-hover">
+              <span class="view-pill">Open &rarr;</span>
+              <div class="card-body stack">
+                <span class="badge badge-primary" style="width: fit-content;">Template 06</span>
+                <h3>Kanban Task Board</h3>
+                <p class="text-sm text-muted">4-column sprint board with hover cards, priority patch badges, avatar groups and slide-over task inspector.</p>
+              </div>
+            </a>
+
+            <a href="./templates/analytics.html" class="card card-view card-sheen card-hover">
+              <span class="view-pill">Open &rarr;</span>
+              <div class="card-body stack">
+                <span class="badge badge-success" style="width: fit-content;">Template 07</span>
+                <h3>Analytics &amp; Audit Log</h3>
+                <p class="text-sm text-muted">Mini bar charts, semicircular gauge, circular rings, segmented storage meter, audit timeline and service list.</p>
+              </div>
+            </a>
+
+            <a href="./templates/settings.html" class="card card-view card-sheen card-hover">
+              <span class="view-pill">Open &rarr;</span>
+              <div class="card-body stack">
+                <span class="badge badge-info" style="width: fit-content;">Template 08</span>
+                <h3>Workspace Settings</h3>
+                <p class="text-sm text-muted">Onboarding steps, floating inputs, domain addons, file dropzone, range slider, API keys drawer and live toasts.</p>
+              </div>
+            </a>
+
+            <a href="./templates/auth.html" class="card card-view card-sheen card-hover">
+              <span class="view-pill">Open &rarr;</span>
+              <div class="card-body stack">
+                <span class="badge" style="width: fit-content;">Template 09</span>
+                <h3>Auth / Sign In Page</h3>
+                <p class="text-sm text-muted">Split layout with Reeded Glass showcase, floating labels, labeled divider and tactile press buttons.</p>
+              </div>
+            </a>
+
+            <a href="./templates/404.html" class="card card-view card-sheen card-hover">
+              <span class="view-pill">Open &rarr;</span>
+              <div class="card-body stack">
+                <span class="badge badge-danger" style="width: fit-content;">Template 10</span>
+                <h3>404 Error Page</h3>
+                <p class="text-sm text-muted">Reeded Glass focal card, split-flap 404 digits, radar sweep scanner and smooth arrow-slide recovery link.</p>
+              </div>
+            </a>
           </div>
         </section>
 
@@ -303,7 +1310,7 @@
                     <td class="text-right font-mono font-semibold">$129.00</td>
                     <td class="text-right">
                       <details class="dropdown dropdown-right">
-                        <summary class="btn btn-ghost btn-sm">•••</summary>
+                        <summary class="btn btn-ghost btn-sm">&bull;&bull;&bull;</summary>
                         <div class="dropdown-menu">
                           <a href="#orders" class="dropdown-item">View Receipt</a>
                           <a href="#orders" class="dropdown-item">Send Invoice</a>
@@ -328,7 +1335,7 @@
                     <td class="text-right font-mono font-semibold">$29.00</td>
                     <td class="text-right">
                       <details class="dropdown dropdown-right">
-                        <summary class="btn btn-ghost btn-sm">•••</summary>
+                        <summary class="btn btn-ghost btn-sm">&bull;&bull;&bull;</summary>
                         <div class="dropdown-menu">
                           <a href="#orders" class="dropdown-item">View Details</a>
                           <a href="#orders" class="dropdown-item">Remind Customer</a>
@@ -351,7 +1358,7 @@
                     <td class="text-right font-mono font-semibold">$499.00</td>
                     <td class="text-right">
                       <details class="dropdown dropdown-right">
-                        <summary class="btn btn-ghost btn-sm">•••</summary>
+                        <summary class="btn btn-ghost btn-sm">&bull;&bull;&bull;</summary>
                         <div class="dropdown-menu">
                           <a href="#orders" class="dropdown-item">View Details</a>
                           <a href="#orders" class="dropdown-item">Approve</a>
@@ -374,7 +1381,7 @@
                     <td class="text-right font-mono font-semibold">$129.00</td>
                     <td class="text-right">
                       <details class="dropdown dropdown-right">
-                        <summary class="btn btn-ghost btn-sm">•••</summary>
+                        <summary class="btn btn-ghost btn-sm">&bull;&bull;&bull;</summary>
                         <div class="dropdown-menu">
                           <a href="#orders" class="dropdown-item">Retry Charge</a>
                           <a href="#orders" class="dropdown-item danger">Cancel</a>
@@ -387,7 +1394,7 @@
             </div>
 
             <div class="card-footer">
-              <span class="text-xs text-muted">Showing 1–4 of 24 transactions</span>
+              <span class="text-xs text-muted">Showing 1-4 of 24 transactions</span>
               <div class="pagination">
                 <button type="button" class="page-btn" disabled>&laquo;</button>
                 <button type="button" class="page-btn active">1</button>
@@ -403,15 +1410,15 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title">Release Milestones</h3>
-                  <p class="card-subtitle">LansCSS v0.1 roadmap progress</p>
+                  <h3 class="card-title">LansCSS v2 Milestones</h3>
+                  <p class="card-subtitle">All 5 v2 pillars shipped under 10 KB gzip</p>
                 </div>
-                <span class="badge badge-primary">85%</span>
+                <span class="badge badge-success">100%</span>
               </div>
               <div class="card-body stack">
                 <div>
                   <div class="between mb-2 text-xs">
-                    <span class="font-semibold">Design Tokens &amp; Layers</span>
+                    <span class="font-semibold">Motion &amp; Tactile Controls</span>
                     <span class="text-muted">100%</span>
                   </div>
                   <div class="progress"><div class="progress-bar success" style="width: 100%"></div></div>
@@ -419,7 +1426,7 @@
 
                 <div>
                   <div class="between mb-2 text-xs">
-                    <span class="font-semibold">Dashboard App Shell</span>
+                    <span class="font-semibold">Pure CSS DataViz</span>
                     <span class="text-muted">100%</span>
                   </div>
                   <div class="progress"><div class="progress-bar" style="width: 100%"></div></div>
@@ -427,18 +1434,18 @@
 
                 <div>
                   <div class="between mb-2 text-xs">
-                    <span class="font-semibold">Core UI Components</span>
-                    <span class="text-muted">90%</span>
+                    <span class="font-semibold">AI Loaders &amp; Skeletons</span>
+                    <span class="text-muted">100%</span>
                   </div>
-                  <div class="progress"><div class="progress-bar info" style="width: 90%"></div></div>
+                  <div class="progress"><div class="progress-bar info" style="width: 100%"></div></div>
                 </div>
 
                 <div>
                   <div class="between mb-2 text-xs">
-                    <span class="font-semibold">Templates &amp; Docs</span>
-                    <span class="text-muted">70%</span>
+                    <span class="font-semibold">Surfaces &amp; Theme Presets</span>
+                    <span class="text-muted">100%</span>
                   </div>
-                  <div class="progress"><div class="progress-bar warning" style="width: 70%"></div></div>
+                  <div class="progress"><div class="progress-bar warning" style="width: 100%"></div></div>
                 </div>
               </div>
               <div class="card-footer">
@@ -448,7 +1455,7 @@
                   <span class="avatar avatar-sm avatar-info">DK</span>
                   <span class="avatar avatar-sm avatar-warning">+4</span>
                 </div>
-                <span class="text-xs text-muted">Open-source ready</span>
+                <span class="text-xs text-muted">Open source MIT</span>
               </div>
             </div>
           </div>
@@ -510,8 +1517,8 @@
             <div class="card-body stack">
               <div class="alert alert-primary">
                 <div class="alert-content">
-                  <span class="alert-title">Tip: Customize with CSS Variables</span>
-                  <span class="alert-desc">Override <code>--lans-primary</code> in <code>:root</code> to theme the whole app.</span>
+                  <span class="alert-title">Tip: Try Theme Presets</span>
+                  <span class="alert-desc">Add <code>data-preset="paper"</code> or <code>data-preset="contrast"</code> on <code>&lt;html&gt;</code>.</span>
                 </div>
               </div>
               <div class="alert alert-success">
@@ -536,7 +1543,7 @@
           </div>
         </section>
 
-        <!-- Forms & Pure-CSS Switches -->
+        <!-- Forms & Pure CSS Switches -->
         <section id="forms" class="card section-anchor">
           <div class="card-header bordered">
             <div>
@@ -609,7 +1616,7 @@
                 </div>
 
                 <div class="row">
-                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                  <button type="submit" class="btn btn-primary btn-press">Save Changes</button>
                   <button type="reset" class="btn">Cancel</button>
                 </div>
               </div>
@@ -617,7 +1624,7 @@
           </div>
         </section>
 
-        <!-- Zero-JS Overlays & Empty State -->
+        <!-- Zero JS Overlays & Empty State -->
         <section id="overlays" class="grid-2 section-anchor">
           <div class="card">
             <div class="card-header">
@@ -661,7 +1668,7 @@
             </div>
             <h3>No webhooks configured yet</h3>
             <p class="text-sm text-muted" style="max-width: 320px;">Connect your first endpoint to receive real-time dashboard events.</p>
-            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('quickstart-modal').showModal()">Create Webhook</button>
+            <button type="button" class="btn btn-primary btn-sm btn-pill" onclick="document.getElementById('quickstart-modal').showModal()">Create Webhook</button>
           </div>
         </section>
       </main>
@@ -672,7 +1679,7 @@
   <dialog id="quickstart-modal" class="modal">
     <div class="modal-header">
       <div>
-        <h3 class="card-title">Quick Start with LansCSS</h3>
+        <h3 class="card-title">Quick Start with LansCSS v2</h3>
         <p class="card-subtitle">Drop in 1 CSS file and start building dashboards.</p>
       </div>
       <form method="dialog">
@@ -682,15 +1689,85 @@
     <div class="modal-body stack">
       <p class="text-sm text-muted">Include <code>lans.min.css</code> via jsDelivr CDN in your HTML <code>&lt;head&gt;</code>:</p>
       <pre class="docs-code">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/filan20/Lans-CSS@main/dist/lans.min.css"&gt;</pre>
-      <p class="text-sm text-muted">Or clone / download from GitHub:</p>
+      <p class="text-sm text-muted">Or clone from GitHub:</p>
       <pre class="docs-code">git clone https://github.com/filan20/Lans-CSS.git</pre>
     </div>
     <div class="modal-footer">
       <form method="dialog">
-        <button class="btn btn-primary">Got it</button>
+        <button class="btn btn-primary btn-pill">Got it</button>
       </form>
     </div>
   </dialog>
+
+  <!-- Slide-Over Drawer Demo -->
+  <dialog id="demo-drawer" class="drawer">
+    <div class="drawer-header">
+      <div>
+        <h3 class="card-title">Slide-Over Drawer</h3>
+        <p class="card-subtitle">Powered by native HTML <code>&lt;dialog class="drawer"&gt;</code>.</p>
+      </div>
+      <form method="dialog">
+        <button class="btn btn-ghost btn-icon btn-sm" aria-label="Close drawer">&times;</button>
+      </form>
+    </div>
+    <div class="drawer-body">
+      <div class="dl-grid">
+        <div class="dl-row">
+          <span class="dl-term">Component</span>
+          <span class="dl-val font-mono">dialog.drawer</span>
+        </div>
+        <div class="dl-row">
+          <span class="dl-term">Dependencies</span>
+          <span class="dl-val">Zero JS CSS</span>
+        </div>
+      </div>
+      <div class="prose">
+        <h4>Built for Detail Editing</h4>
+        <p>Use slide-over drawers for quick row inspection, filter panels or API key forms without losing scroll position on your main table.</p>
+        <blockquote>Press Esc or click Close to dismiss natively.</blockquote>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <form method="dialog">
+        <button class="btn">Close</button>
+      </form>
+      <button type="button" class="btn btn-primary" onclick="document.getElementById('demo-drawer').close()">Done</button>
+    </div>
+  </dialog>
+
+  <!-- Live Command Palette (Ctrl + K) -->
+  <dialog id="cmd-palette" class="cmd-palette">
+    <div class="cmd-search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--lans-text-subtle);">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      <input id="cmd-input" type="search" placeholder="Jump to a component or template..." autocomplete="off" />
+      <kbd class="kbd">Esc</kbd>
+    </div>
+    <div id="cmd-list" class="cmd-list">
+      <div class="cmd-group-label">Sections</div>
+      <a href="#customizer" class="cmd-item"><span>Live Theme Customizer v2</span><span class="text-xs text-muted">#customizer</span></a>
+      <a href="#motion" class="cmd-item"><span>Motion &amp; Tactile Controls</span><span class="text-xs text-muted">#motion</span></a>
+      <a href="#dataviz" class="cmd-item"><span>Pure CSS DataViz</span><span class="text-xs text-muted">#dataviz</span></a>
+      <a href="#loaders" class="cmd-item"><span>AI Loaders &amp; Skeletons</span><span class="text-xs text-muted">#loaders</span></a>
+      <a href="#pro-ui" class="cmd-item"><span>Chat, Mockups &amp; Pro UI</span><span class="text-xs text-muted">#pro-ui</span></a>
+      <div class="cmd-group-label">Live Templates</div>
+      <a href="./templates/users.html" class="cmd-item"><span>Users CRUD Directory</span><span class="badge badge-primary">Template</span></a>
+      <a href="./templates/ai-console.html" class="cmd-item"><span>AI Prompt Console</span><span class="badge badge-primary">Template</span></a>
+      <a href="./templates/billing.html" class="cmd-item"><span>Billing &amp; Subscription</span><span class="badge badge-warning">Template</span></a>
+      <a href="./templates/status.html" class="cmd-item"><span>System Status (Top Navbar)</span><span class="badge badge-success">Template</span></a>
+      <a href="./templates/kanban.html" class="cmd-item"><span>Kanban Task Board</span><span class="badge badge-info">Template</span></a>
+      <a href="./templates/settings.html" class="cmd-item"><span>Workspace Settings</span><span class="badge badge-info">Template</span></a>
+    </div>
+    <div class="cmd-footer">
+      <span>Press <kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd> anytime</span>
+      <span>Native &lt;dialog class="cmd-palette"&gt;</span>
+    </div>
+  </dialog>
+
+  <!-- Live Toast Stack -->
+  <div id="docs-toast-stack" class="toast-stack" aria-live="polite"></div>
 
   <script src="./docs.js"></script>
 </body>

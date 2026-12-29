@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing &amp; Subscription | LansCSS Template</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lans.min.css" />
+</head>
+<body>
+  <div class="app">
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation" />
+    <label for="sidebar-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../favicon.svg" alt="LansCSS logo" width="32" height="32" />
+          <span>LansCSS</span>
+        </a>
+        <span class="badge badge-primary">v0.2</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <span class="sidebar-label">Templates</span>
+          <a href="../index.html" class="nav-link">&larr; Main Starter Docs</a>
+          <a href="./billing.html" class="nav-link active" aria-current="page">Billing &amp; Plans</a>
+          <a href="./users.html" class="nav-link">Users CRUD</a>
+          <a href="./analytics.html" class="nav-link">Analytics &amp; Audit</a>
+          <a href="./settings.html" class="nav-link">Workspace Settings</a>
+          <a href="./order-detail.html" class="nav-link">Order Detail</a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <label for="sidebar-toggle" class="menu-toggle" aria-label="Open menu">&#9776;</label>
+          <nav class="breadcrumb breadcrumb-chevron" aria-label="Breadcrumb">
+            <a href="../index.html">LansCSS</a>
+            <span>Workspace</span>
+            <span class="active" aria-current="page">Billing</span>
+          </nav>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="tpl-theme-btn" class="btn btn-sm">Toggle Theme</button>
+          <a href="./order-detail.html" class="btn btn-soft btn-sm">Latest Order</a>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1>Billing &amp; Subscription</h1>
+            <p class="page-subtitle">Track monthly usage quotas, compare plans and download paid invoices.</p>
+          </div>
+          <div class="tabs" role="tablist">
+            <span class="tab" role="tab">Monthly</span>
+            <span class="tab active" role="tab" aria-selected="true">Yearly (-20%)</span>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-header">
+            <span>Upcoming Renewal Notice</span>
+            <span class="badge badge-warning">Jan 01, 2027</span>
+          </div>
+          <div class="callout-body between flex-wrap">
+            <span>Your <strong>Pro Team</strong> plan will renew automatically on Visa ending in <code>4242</code>.</span>
+            <button type="button" class="btn btn-sm">Update Card</button>
+          </div>
+        </div>
+
+        <!-- Usage Summary + Plan Comparison -->
+        <section class="grid-3">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Starter</h2>
+              <span class="badge">Free Forever</span>
+            </div>
+            <div class="card-body stack">
+              <div class="metric-compare">
+                <span class="metric-new">$0</span>
+                <span class="text-xs text-muted">/ month</span>
+              </div>
+              <p class="text-xs text-muted">Ideal for personal dashboards and side projects.</p>
+              <ul class="stack text-xs text-muted">
+                <li>&check; Up to 3 team seats</li>
+                <li>&check; 10 GB edge bandwidth</li>
+                <li>&check; Community support</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="btn w-full">Downgrade</button>
+            </div>
+          </article>
+
+          <article class="card card-sheen" style="border-color: var(--lans-primary);">
+            <div class="card-header">
+              <h2 class="card-title">Pro Team</h2>
+              <span class="badge badge-patch badge-primary">CURRENT</span>
+            </div>
+            <div class="card-body stack">
+              <div class="metric-compare">
+                <span class="metric-old">$49</span>
+                <span class="metric-new">$39</span>
+                <span class="stat-trend up">Save 20%</span>
+              </div>
+              <p class="text-xs text-muted">Built for growing SaaS teams and client portals.</p>
+              <ul class="stack text-xs text-muted">
+                <li>&check; Up to 25 team seats</li>
+                <li>&check; 500 GB edge bandwidth</li>
+                <li>&check; Audit logs &amp; custom domains</li>
+              </ul>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="btn btn-primary btn-shine w-full">Manage Seats</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Current Cycle Quota</h2>
+              <span class="badge badge-success badge-dot">Healthy</span>
+            </div>
+            <div class="card-body stack">
+              <div class="row">
+                <div class="ring ring-sm" style="--value: 62"><span class="ring-value">62%</span></div>
+                <div>
+                  <div class="text-sm font-semibold">310 / 500 GB</div>
+                  <div class="text-xs text-muted">Bandwidth consumed</div>
+                </div>
+              </div>
+              <div>
+                <div class="between text-xs mb-2">
+                  <span class="font-semibold">Resource Split</span>
+                  <span class="text-muted tabular-nums">62%</span>
+                </div>
+                <div class="meter-bar">
+                  <div class="meter-seg" style="--w: 36%"></div>
+                  <div class="meter-seg info" style="--w: 18%"></div>
+                  <div class="meter-seg success" style="--w: 8%"></div>
+                </div>
+              </div>
+              <div class="dl-grid">
+                <div class="dl-row">
+                  <span class="dl-term">Payment Card</span>
+                  <span class="dl-val font-mono">Visa •••• 4242</span>
+                </div>
+                <div class="dl-row">
+                  <span class="dl-term">Billing Cycle</span>
+                  <span class="dl-val">Annual</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Invoice History Table -->
+        <section class="card">
+          <div class="card-header bordered">
+            <div>
+              <h2 class="card-title">Invoice History</h2>
+              <p class="card-subtitle">Download PDF receipts for accounting.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Date</th>
+                  <th>Plan</th>
+                  <th>Status</th>
+                  <th class="text-right">Total</th>
+                  <th class="text-right">Receipt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-mono font-semibold">INV-2026-12</td>
+                  <td>Dec 01, 2026</td>
+                  <td>Pro Team (Annual)</td>
+                  <td><span class="badge badge-success badge-dot">Paid</span></td>
+                  <td class="text-right font-mono font-semibold">$468.00</td>
+                  <td class="text-right"><button type="button" class="btn btn-soft btn-sm">PDF</button></td>
+                </tr>
+                <tr>
+                  <td class="font-mono font-semibold">INV-2025-12</td>
+                  <td>Dec 01, 2025</td>
+                  <td>Pro Team (Annual)</td>
+                  <td><span class="badge badge-success badge-dot">Paid</span></td>
+                  <td class="text-right font-mono font-semibold">$468.00</td>
+                  <td class="text-right"><button type="button" class="btn btn-soft btn-sm">PDF</button></td>
+                </tr>
+                <tr>
+                  <td class="font-mono font-semibold">INV-2025-06</td>
+                  <td>Jun 14, 2025</td>
+                  <td>Extra Seats (+5)</td>
+                  <td><span class="badge badge-success badge-dot">Paid</span></td>
+                  <td class="text-right font-mono font-semibold">$75.00</td>
+                  <td class="text-right"><button type="button" class="btn btn-soft btn-sm">PDF</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("tpl-theme-btn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

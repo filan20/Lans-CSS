@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | LansCSS Auth Template</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lans.min.css" />
+  <style>
+    .auth-shell {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+    .auth-visual {
+      padding: var(--lans-space-8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(520px circle at 15% 20%, color-mix(in srgb, var(--lans-primary) 26%, transparent), transparent 60%),
+        radial-gradient(460px circle at 85% 80%, color-mix(in srgb, var(--lans-secondary) 22%, transparent), transparent 60%),
+        var(--lans-surface-subtle);
+      border-right: 1px solid var(--lans-border);
+    }
+    .auth-panel {
+      display: grid;
+      place-items: center;
+      padding: var(--lans-space-6);
+      background-color: var(--lans-bg);
+    }
+    .auth-box {
+      width: min(420px, 100%);
+    }
+    @media (max-width: 860px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .auth-visual { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <section class="auth-visual">
+      <div class="between">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../favicon.svg" alt="LansCSS logo" width="32" height="32" />
+          <span>LansCSS</span>
+        </a>
+        <a href="../index.html" class="btn btn-sm">&larr; Back to Docs</a>
+      </div>
+
+      <div class="glass-reeded" style="padding: var(--lans-space-6); border-radius: var(--lans-radius-xl);">
+        <span class="badge badge-patch badge-primary mb-4">AUTH TEMPLATE</span>
+        <h2 class="mb-2">Calm dashboards start with clean onboarding.</h2>
+        <p class="text-sm text-muted mb-4">
+          Built completely with LansCSS v2 primitives: floating label inputs, labeled dividers, tactile buttons and soft neutral surfaces.
+        </p>
+        <div class="row">
+          <div class="ring ring-sm" style="--value: 98"><span class="ring-value">98%</span></div>
+          <div>
+            <div class="text-sm font-semibold">Zero JS Auth Shell</div>
+            <div class="text-xs text-muted">Drop directly into Laravel, Go, Rails or Django.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="between text-xs text-muted">
+        <span>LansCSS v0.2.0 MIT License</span>
+        <span class="badge badge-success badge-dot">All Systems Operational</span>
+      </div>
+    </section>
+
+    <main class="auth-panel">
+      <div class="auth-box stack">
+        <div class="between">
+          <a href="../index.html" class="text-xs text-muted">&larr; Back to Starter</a>
+          <button type="button" id="auth-theme-btn" class="btn btn-ghost btn-sm">Toggle Theme</button>
+        </div>
+
+        <div class="card">
+          <div class="card-body stack">
+            <div>
+              <h1 style="font-size: var(--lans-text-xl);">Welcome back</h1>
+              <p class="text-sm text-muted mt-2">Sign in to access your workspace dashboard.</p>
+            </div>
+
+            <div class="grid-2">
+              <button type="button" class="btn">GitHub</button>
+              <button type="button" class="btn">Google</button>
+            </div>
+
+            <div class="divider">or continue with email</div>
+
+            <form class="stack" onsubmit="event.preventDefault()">
+              <div class="floating-field">
+                <input id="login-email" type="email" class="input" placeholder=" " required />
+                <label for="login-email">Work Email</label>
+              </div>
+
+              <div class="floating-field">
+                <input id="login-pass" type="password" class="input" placeholder=" " required />
+                <label for="login-pass">Password</label>
+              </div>
+
+              <div class="between">
+                <label class="check-row">
+                  <input type="checkbox" class="checkbox" checked />
+                  Remember me
+                </label>
+                <a href="#" class="text-xs text-primary font-semibold">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-shine btn-press w-full">Sign In</button>
+            </form>
+          </div>
+          <div class="card-footer">
+            <span class="text-xs text-muted">New to Lans Studio?</span>
+            <a href="#" class="text-xs text-primary font-semibold">Create an account &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("auth-theme-btn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace Settings | LansCSS Template</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lans.min.css" />
+</head>
+<body>
+  <div class="app">
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation" />
+    <label for="sidebar-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../favicon.svg" alt="LansCSS logo" width="32" height="32" />
+          <span>LansCSS</span>
+        </a>
+        <span class="badge badge-primary">v0.2</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <span class="sidebar-label">Navigation</span>
+          <a href="../index.html" class="nav-link">&larr; Main Starter Docs</a>
+          <details class="sidebar-collapse" open>
+            <summary>Templates</summary>
+            <div class="sidebar-submenu">
+              <a href="./analytics.html" class="nav-link">Analytics &amp; Audit</a>
+              <a href="./settings.html" class="nav-link active" aria-current="page">Workspace Settings</a>
+              <a href="./auth.html" class="nav-link">Auth / Sign In</a>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <label for="sidebar-toggle" class="menu-toggle" aria-label="Open menu">&#9776;</label>
+          <nav class="breadcrumb breadcrumb-chevron" aria-label="Breadcrumb">
+            <a href="../index.html">LansCSS</a>
+            <span>Workspace</span>
+            <span class="active" aria-current="page">Settings</span>
+          </nav>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="tpl-theme-btn" class="btn btn-sm">Toggle Theme</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('token-drawer').showModal()">API Keys</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Onboarding Steps Wizard -->
+        <section class="card">
+          <div class="card-body">
+            <div class="steps">
+              <div class="step completed">
+                <span class="step-dot"></span>
+                <span class="step-label">Profile</span>
+                <span class="step-desc">Workspace identity</span>
+              </div>
+              <div class="step active">
+                <span class="step-dot"></span>
+                <span class="step-label">Configuration</span>
+                <span class="step-desc">Domains &amp; limits</span>
+              </div>
+              <div class="step">
+                <span class="step-dot"></span>
+                <span class="step-label">Go Live</span>
+                <span class="step-desc">Publish changes</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Settings Form -->
+        <section class="grid-main">
+          <form class="card" onsubmit="event.preventDefault(); showSettingsToast();">
+            <div class="card-header bordered">
+              <div>
+                <h2 class="card-title">General Workspace Settings</h2>
+                <p class="card-subtitle">Floating labels, input addons, file dropzone, range slider and filter chips.</p>
+              </div>
+            </div>
+            <div class="card-body stack">
+              <div class="grid-2">
+                <div class="floating-field">
+                  <input id="ws-name" type="text" class="input" value="Lans Studio" placeholder=" " />
+                  <label for="ws-name">Workspace Name</label>
+                </div>
+
+                <div class="floating-field">
+                  <input id="ws-email" type="email" class="input" value="ops@lanscss.dev" placeholder=" " />
+                  <label for="ws-email">Billing Email</label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="ws-domain" class="label">Custom Domain</label>
+                <div class="input-addon">
+                  <span class="addon">https://</span>
+                  <input id="ws-domain" type="text" class="input" value="admin.lansstudio" />
+                  <span class="addon">.dev</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="between">
+                  <label for="ws-rate" class="label">API Burst Limit</label>
+                  <span id="rate-output" class="text-xs font-mono font-semibold text-primary">500 req/s</span>
+                </div>
+                <input id="ws-rate" type="range" class="range" min="100" max="1000" step="50" value="500" />
+              </div>
+
+              <div class="field">
+                <span class="label">Active Environment Tags</span>
+                <div class="chip-group">
+                  <span class="chip chip-primary">Production <button type="button" class="chip-close" onclick="this.parentElement.remove()" aria-label="Remove">&times;</button></span>
+                  <span class="chip chip-success">Auto-Deploy <button type="button" class="chip-close" onclick="this.parentElement.remove()" aria-label="Remove">&times;</button></span>
+                  <span class="chip">Edge Cache <button type="button" class="chip-close" onclick="this.parentElement.remove()" aria-label="Remove">&times;</button></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="label">Workspace Logo</span>
+                <label class="file-drop">
+                  <input type="file" accept="image/*" />
+                  <span class="file-drop-icon" aria-hidden="true">&#8679;</span>
+                  <span class="file-drop-title">Drop an image here or click to browse</span>
+                  <span class="file-drop-hint">SVG, PNG or WebP up to 2 MB</span>
+                </label>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="text-xs text-muted">Last saved 4 minutes ago</span>
+              <div class="row">
+                <button type="reset" class="btn btn-sm">Reset</button>
+                <button type="submit" class="btn btn-primary btn-sm btn-press">Save Settings</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Right Panel: Key-Value Summary & Callout -->
+          <div class="stack">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Workspace Metadata</h3>
+              </div>
+              <div class="card-body">
+                <div class="dl-grid">
+                  <div class="dl-row">
+                    <span class="dl-term">Plan Tier</span>
+                    <span class="dl-val">Pro Team</span>
+                  </div>
+                  <div class="dl-row">
+                    <span class="dl-term">Region</span>
+                    <span class="dl-val">Singapore (sgp1)</span>
+                  </div>
+                  <div class="dl-row">
+                    <span class="dl-term">Members</span>
+                    <span class="dl-val">12 / 25 seats</span>
+                  </div>
+                  <div class="dl-row">
+                    <span class="dl-term">Workspace ID</span>
+                    <span class="dl-val font-mono">ws_84f19a</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-primary">
+              <div class="callout-header">
+                <span>Zero JS Slide-Over Drawer</span>
+                <span class="badge badge-primary">Native &lt;dialog&gt;</span>
+              </div>
+              <div class="callout-body stack">
+                <p>Manage API tokens inside a slide-over drawer without leaving this page.</p>
+                <button type="button" class="btn btn-soft btn-sm" style="width: fit-content;" onclick="document.getElementById('token-drawer').showModal()">Open API Keys Drawer</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer -->
+  <dialog id="token-drawer" class="drawer">
+    <div class="drawer-header">
+      <div>
+        <h3 class="card-title">API Keys</h3>
+        <p class="card-subtitle">Manage scoped keys for automation.</p>
+      </div>
+      <form method="dialog">
+        <button class="btn btn-ghost btn-icon btn-sm" aria-label="Close drawer">&times;</button>
+      </form>
+    </div>
+    <div class="drawer-body">
+      <div class="alert alert-warning">
+        <div class="alert-content">
+          <span class="alert-title">Keep keys private</span>
+          <span class="alert-desc">Never commit secret tokens into public Git repositories.</span>
+        </div>
+      </div>
+
+      <div class="list">
+        <div class="list-item">
+          <div class="list-content">
+            <div class="list-title">CI Deploy Key</div>
+            <div class="list-sub font-mono">lans_live_••••98a1</div>
+          </div>
+          <span class="badge badge-success">Active</span>
+        </div>
+        <div class="list-item">
+          <div class="list-content">
+            <div class="list-title">Staging Preview</div>
+            <div class="list-sub font-mono">lans_test_••••22c4</div>
+          </div>
+          <span class="badge">Read-only</span>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <form method="dialog">
+        <button class="btn">Close</button>
+      </form>
+      <button type="button" class="btn btn-primary" onclick="document.getElementById('token-drawer').close(); showSettingsToast('New API key created');">Generate Key</button>
+    </div>
+  </dialog>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    const rateInput = document.getElementById("ws-rate");
+    const rateOut = document.getElementById("rate-output");
+    rateInput.addEventListener("input", () => {
+      rateOut.textContent = rateInput.value + " req/s";
+    });
+
+    function showSettingsToast(title) {
+      const root = document.getElementById("toast-root");
+      const toast = document.createElement("div");
+      toast.className = "toast toast-success";
+      toast.innerHTML = '<div><div class="toast-title">' + (title || "Settings saved") + '</div><div class="toast-desc">Your workspace configuration is now live.</div></div>';
+      root.appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    document.getElementById("tpl-theme-btn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

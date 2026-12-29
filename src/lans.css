@@ -1,6 +1,6 @@
 /*
- * LansCSS v0.1.0
- * A lightweight, soft-colorful pure CSS library for modern dashboards.
+ * LansCSS v0.2.0
+ * A lightweight, soft colorful pure CSS library for modern dashboards.
  * License: MIT
  */
 
@@ -19,5 +19,15 @@
 @import "./components/form.css";
 @import "./components/table.css";
 @import "./components/overlay.css";
+@import "./components/motion.css";
+@import "./components/dataviz.css";
+@import "./components/loader.css";
+@import "./components/surface.css";
+@import "./components/navigation.css";
+@import "./components/form-advanced.css";
+@import "./components/feed.css";
+@import "./components/feedback.css";
+@import "./components/extras.css";
+@import "./components/dashboard-pro.css";
 
 @import "./utilities.css";

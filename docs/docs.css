@@ -73,3 +73,31 @@ html {
 .section-anchor {
   scroll-margin-top: calc(var(--lans-topbar-height) + 20px);
 }
+
+.copy-pill {
+  font-family: var(--lans-font-mono);
+  font-size: 0.68rem;
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--lans-radius-sm);
+  border: 1px solid var(--lans-border);
+  background-color: var(--lans-surface-subtle);
+  color: var(--lans-text-muted);
+  cursor: pointer;
+  transition: border-color var(--lans-transition), color var(--lans-transition);
+}
+
+.copy-pill:hover {
+  border-color: var(--lans-primary);
+  color: var(--lans-primary-text);
+}
+
+.reeded-demo {
+  position: relative;
+  border-radius: var(--lans-radius-lg);
+  padding: var(--lans-space-6);
+  background:
+    radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--lans-primary) 42%, transparent), transparent 55%),
+    radial-gradient(circle at 80% 70%, color-mix(in srgb, var(--lans-warning) 35%, transparent), transparent 55%),
+    var(--lans-surface-subtle);
+  overflow: hidden;
+}

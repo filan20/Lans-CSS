@@ -1,0 +1,334 @@
+@layer components {
+  /* ==========================================================================
+     01 Chat Bubbles (.chat — Support Inbox, Live Chat & AI Threads)
+     ========================================================================== */
+  .chat-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lans-space-4);
+  }
+
+  .chat {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--lans-space-3);
+    max-width: 86%;
+  }
+
+  .chat-start {
+    align-self: flex-start;
+  }
+
+  .chat-end {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+  }
+
+  .chat-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .chat-end .chat-body {
+    align-items: flex-end;
+  }
+
+  .chat-header {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lans-space-2);
+    font-size: var(--lans-text-xs);
+    font-weight: 600;
+    color: var(--lans-text-muted);
+  }
+
+  .chat-time {
+    font-weight: 400;
+    color: var(--lans-text-subtle);
+  }
+
+  .chat-bubble {
+    padding: 0.7rem 0.95rem;
+    border-radius: var(--lans-radius-lg);
+    background-color: var(--lans-surface-subtle);
+    border: 1px solid var(--lans-border);
+    color: var(--lans-text);
+    font-size: var(--lans-text-sm);
+    line-height: 1.5;
+  }
+
+  .chat-start .chat-bubble {
+    border-bottom-left-radius: 4px;
+  }
+
+  .chat-end .chat-bubble {
+    border-bottom-right-radius: 4px;
+    background-color: var(--lans-primary);
+    border-color: transparent;
+    color: var(--lans-on-accent);
+  }
+
+  .chat-bubble.soft {
+    background-color: var(--lans-primary-soft);
+    border-color: var(--lans-primary-border);
+    color: var(--lans-primary-text);
+  }
+
+  .chat-footer {
+    font-size: 0.7rem;
+    color: var(--lans-text-subtle);
+  }
+
+  /* ==========================================================================
+     02 Terminal & Window Mockups (.mockup-code & .mockup-window)
+     ========================================================================== */
+  .mockup-code,
+  .mockup-window {
+    border-radius: var(--lans-radius-lg);
+    border: 1px solid var(--lans-border);
+    overflow: hidden;
+    box-shadow: var(--lans-shadow-sm);
+  }
+
+  .mockup-code {
+    background-color: #18181b;
+    color: #e4e4e7;
+    font-family: var(--lans-font-mono);
+    font-size: var(--lans-text-xs);
+  }
+
+  .mockup-code::before,
+  .mockup-window-bar {
+    content: "";
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mockup-code::before {
+    height: 36px;
+    background:
+      radial-gradient(circle at 18px 18px, #f43f5e 4.5px, transparent 5px),
+      radial-gradient(circle at 34px 18px, #f59e0b 4.5px, transparent 5px),
+      radial-gradient(circle at 50px 18px, #10b981 4.5px, transparent 5px);
+  }
+
+  .mockup-code pre {
+    margin: 0;
+    padding: 0.25rem 1rem;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+
+  .mockup-code pre:first-of-type {
+    padding-top: 0.75rem;
+  }
+
+  .mockup-code pre:last-of-type {
+    padding-bottom: 0.85rem;
+  }
+
+  .mockup-code pre[data-prefix]::before {
+    content: attr(data-prefix);
+    display: inline-block;
+    width: 1.8rem;
+    color: #71717a;
+    user-select: none;
+  }
+
+  .mockup-code pre.highlight {
+    background-color: color-mix(in srgb, var(--lans-primary) 22%, transparent);
+    color: #ffffff;
+  }
+
+  .mockup-window {
+    background-color: var(--lans-surface);
+  }
+
+  .mockup-window-bar {
+    background-color: var(--lans-surface-subtle);
+    border-bottom-color: var(--lans-border);
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+  }
+
+  .mockup-dots {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .mockup-dots > span {
+    width: 9px;
+    height: 9px;
+    border-radius: var(--lans-radius-full);
+    background-color: var(--lans-border-strong);
+  }
+
+  .mockup-dots > span:nth-child(1) { background-color: #f43f5e; }
+  .mockup-dots > span:nth-child(2) { background-color: #f59e0b; }
+  .mockup-dots > span:nth-child(3) { background-color: #10b981; }
+
+  .mockup-window-body {
+    padding: var(--lans-space-5);
+  }
+
+  /* ==========================================================================
+     03 Pure-CSS Swap Toggle (.swap — Checkbox-driven Icon/State Switcher)
+     ========================================================================== */
+  .swap {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .swap > input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .swap > .swap-on,
+  .swap > .swap-off {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 220ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .swap > .swap-on {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  .swap.swap-rotate > .swap-on {
+    transform: rotate(-45deg) scale(0.8);
+  }
+
+  .swap > input:checked ~ .swap-off {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  .swap.swap-rotate > input:checked ~ .swap-off {
+    transform: rotate(45deg) scale(0.8);
+  }
+
+  .swap > input:checked ~ .swap-on {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+
+  /* ==========================================================================
+     04 Mobile Bottom Dock (.dock)
+     ========================================================================== */
+  .dock {
+    position: fixed;
+    left: 50%;
+    bottom: var(--lans-space-4);
+    transform: translateX(-50%);
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lans-space-1);
+    padding: 0.4rem;
+    border-radius: var(--lans-radius-full);
+    border: 1px solid var(--lans-border);
+    background-color: color-mix(in srgb, var(--lans-surface) 90%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--lans-shadow-lg);
+  }
+
+  .dock.dock-inline {
+    position: static;
+    transform: none;
+    box-shadow: var(--lans-shadow-sm);
+  }
+
+  .dock-item {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 60px;
+    padding: 0.42rem 0.75rem;
+    border-radius: var(--lans-radius-full);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--lans-text-muted);
+    transition: background-color var(--lans-transition), color var(--lans-transition);
+  }
+
+  .dock-item:hover {
+    background-color: var(--lans-surface-subtle);
+    color: var(--lans-text);
+  }
+
+  .dock-item.active,
+  .dock-item[aria-current="page"] {
+    background-color: var(--lans-primary-soft);
+    color: var(--lans-primary-text);
+  }
+
+  /* ==========================================================================
+     05 Pure-CSS Scroll-Snap Carousel (.carousel)
+     ========================================================================== */
+  .carousel {
+    display: flex;
+    gap: var(--lans-space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: var(--lans-space-2);
+  }
+
+  .carousel-item {
+    flex: 0 0 min(280px, 85%);
+    scroll-snap-align: start;
+  }
+
+  /* ==========================================================================
+     06 Card Stack / Deck (.card-stack)
+     ========================================================================== */
+  .card-stack {
+    display: grid;
+    padding-bottom: 18px;
+  }
+
+  .card-stack > * {
+    grid-area: 1 / 1;
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 240ms ease;
+  }
+
+  .card-stack > :nth-child(1) {
+    z-index: 3;
+  }
+
+  .card-stack > :nth-child(2) {
+    z-index: 2;
+    transform: translateY(9px) scale(0.96);
+    opacity: 0.82;
+  }
+
+  .card-stack > :nth-child(3) {
+    z-index: 1;
+    transform: translateY(18px) scale(0.92);
+    opacity: 0.6;
+  }
+
+  .card-stack:hover > :nth-child(2) {
+    transform: translateY(12px) scale(0.97);
+  }
+
+  .card-stack:hover > :nth-child(3) {
+    transform: translateY(23px) scale(0.94);
+  }
+}

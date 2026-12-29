@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Board | LansCSS Template</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lans.min.css" />
+  <style>
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(250px, 1fr));
+      gap: var(--lans-space-4);
+      overflow-x: auto;
+      padding-bottom: var(--lans-space-2);
+    }
+    .kanban-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--lans-space-3);
+      padding: var(--lans-space-3);
+      border-radius: var(--lans-radius-lg);
+      background-color: var(--lans-surface-subtle);
+      border: 1px solid var(--lans-border);
+      min-height: 460px;
+    }
+    .kanban-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.25rem 0.35rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation" />
+    <label for="sidebar-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../favicon.svg" alt="LansCSS logo" width="32" height="32" />
+          <span>LansCSS</span>
+        </a>
+        <span class="badge badge-primary">v0.2</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <span class="sidebar-label">Templates</span>
+          <a href="../index.html" class="nav-link">&larr; Main Starter Docs</a>
+          <a href="./kanban.html" class="nav-link active" aria-current="page">Kanban Board</a>
+          <a href="./users.html" class="nav-link">Users CRUD</a>
+          <a href="./ai-console.html" class="nav-link">AI Console</a>
+          <a href="./analytics.html" class="nav-link">Analytics &amp; Audit</a>
+          <a href="./settings.html" class="nav-link">Workspace Settings</a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <label for="sidebar-toggle" class="menu-toggle" aria-label="Open menu">&#9776;</label>
+          <span class="topbar-title">Sprint 14 &bull; LansCSS v2</span>
+        </div>
+        <div class="topbar-right">
+          <div class="avatar-group">
+            <span class="avatar avatar-sm">AR</span>
+            <span class="avatar avatar-sm avatar-info">DK</span>
+            <span class="avatar avatar-sm avatar-success">NP</span>
+          </div>
+          <button type="button" id="tpl-theme-btn" class="btn btn-sm">Toggle Theme</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('task-drawer').showModal()">+ New Task</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header-text">
+            <h1>Product Roadmap Board</h1>
+            <p class="page-subtitle">Click any task card to inspect details inside a native slide-over drawer.</p>
+          </div>
+          <div class="chip-group">
+            <span class="chip chip-primary">Sprint 14</span>
+            <span class="chip">Pure CSS</span>
+          </div>
+        </div>
+
+        <section class="kanban-board">
+          <!-- Column 1 -->
+          <div class="kanban-col">
+            <div class="kanban-col-head">
+              <span class="text-sm font-semibold">Backlog</span>
+              <span class="badge">2</span>
+            </div>
+
+            <article class="card card-hover card-view" onclick="openTask('Add RTL Logical Properties', 'Backlog', 'Medium')">
+              <span class="view-pill">Inspect</span>
+              <div class="card-body stack" style="gap: 0.65rem;">
+                <div class="between">
+                  <span class="badge badge-info">CSS Core</span>
+                  <span class="text-xs font-mono text-subtle">LN-41</span>
+                </div>
+                <div class="text-sm font-semibold">Add RTL Logical Properties</div>
+                <p class="text-xs text-muted">Audit margin/padding rules for seamless right-to-left dashboard support.</p>
+                <div class="between">
+                  <span class="avatar avatar-sm avatar-info">DK</span>
+                  <span class="text-xs text-muted">2 pts</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-hover card-view" onclick="openTask('Publish npm package', 'Backlog', 'Low')">
+              <span class="view-pill">Inspect</span>
+              <div class="card-body stack" style="gap: 0.65rem;">
+                <div class="between">
+                  <span class="badge">Release</span>
+                  <span class="text-xs font-mono text-subtle">LN-42</span>
+                </div>
+                <div class="text-sm font-semibold">Publish npm package</div>
+                <p class="text-xs text-muted">Automate release tags and npm provenance via GitHub Actions.</p>
+                <div class="between">
+                  <span class="avatar avatar-sm">AR</span>
+                  <span class="text-xs text-muted">1 pt</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="kanban-col">
+            <div class="kanban-col-head">
+              <span class="text-sm font-semibold">In Progress</span>
+              <span class="badge badge-primary">2</span>
+            </div>
+
+            <article class="card card-hover card-sheen card-view" onclick="openTask('10 Live Dashboard Templates', 'In Progress', 'High')">
+              <span class="view-pill">Inspect</span>
+              <div class="card-body stack" style="gap: 0.65rem;">
+                <div class="between">
+                  <span class="badge badge-patch badge-primary">PRIORITY</span>
+                  <span class="text-xs font-mono text-subtle">LN-38</span>
+                </div>
+                <div class="text-sm font-semibold">10 Live Dashboard Templates</div>
+                <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
+                <div class="between">
+                  <div class="avatar-group">
+                    <span class="avatar avatar-sm">AR</span>
+                    <span class="avatar avatar-sm avatar-success">NP</span>
+                  </div>
+                  <span class="text-xs font-mono text-primary font-semibold">85%</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-hover card-view" onclick="openTask('Refine Dark Mode Contrast', 'In Progress', 'Medium')">
+              <span class="view-pill">Inspect</span>
+              <div class="card-body stack" style="gap: 0.65rem;">
+                <div class="between">
+                  <span class="badge badge-warning">Design</span>
+                  <span class="text-xs font-mono text-subtle">LN-39</span>
+                </div>
+                <div class="text-sm font-semibold">Refine Dark Mode Contrast</div>
+                <p class="text-xs text-muted">Verify AA readability across Neutral Grey and Warm Paper presets.</p>
+                <div class="between">
+                  <span class="avatar avatar-sm avatar-success">NP</span>
+                  <span class="text-xs text-muted">3 pts</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Column 3 -->
+          <div class="kanban-col">
+            <div class="kanban-col-head">
+              <span class="text-sm font-semibold">In Review</span>
+              <span class="badge badge-warning">1</span>
+            </div>
+
+            <article class="card card-hover card-view" onclick="openTask('Pure CSS DataViz Module', 'In Review', 'High')">
+              <span class="view-pill">Inspect</span>
+              <div class="card-body stack" style="gap: 0.65rem;">
+                <div class="between">
+                  <span class="badge badge-success">DataViz</span>
+                  <span class="text-xs font-mono text-subtle">LN-35</span>
+                </div>
+                <div class="text-sm font-semibold">Pure CSS DataViz Module</div>
+                <p class="text-xs text-muted">Circular ring, semicircular gauge, mini bars and split-flap digits.</p>
+                <div class="between">
+                  <span class="avatar avatar-sm avatar-info">DK</span>
+                  <span class="badge badge-warning badge-dot">QA</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Column 4 -->
+          <div class="kanban-col">
+            <div class="kanban-col-head">
+              <span class="text-sm font-semibold">Done</span>
+              <span class="badge badge-success">2</span>
+            </div>
+
+            <article class="card card-hover card-view" onclick="openTask('10 AI Loaders & Skeletons', 'Done', 'High')">
+              <span class="view-pill">Inspect</span>
+              <div class="card-body stack" style="gap: 0.65rem;">
+                <div class="between">
+                  <span class="badge badge-success">Shipped</span>
+                  <span class="text-xs font-mono text-subtle">LN-32</span>
+                </div>
+                <div class="text-sm font-semibold">10 AI Loaders &amp; Skeletons</div>
+                <div class="between">
+                  <span class="avatar avatar-sm">AR</span>
+                  <span class="text-xs text-success font-semibold">&check; Merged</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-hover card-view" onclick="openTask('Slide-Over Drawer & Toast', 'Done', 'Medium')">
+              <span class="view-pill">Inspect</span>
+              <div class="card-body stack" style="gap: 0.65rem;">
+                <div class="between">
+                  <span class="badge badge-success">Shipped</span>
+                  <span class="text-xs font-mono text-subtle">LN-34</span>
+                </div>
+                <div class="text-sm font-semibold">Slide-Over Drawer &amp; Toast</div>
+                <div class="between">
+                  <span class="avatar avatar-sm avatar-success">NP</span>
+                  <span class="text-xs text-success font-semibold">&check; Merged</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Task Detail Drawer -->
+  <dialog id="task-drawer" class="drawer">
+    <div class="drawer-header">
+      <div>
+        <h3 id="drawer-task-title" class="card-title">Task Details</h3>
+        <p id="drawer-task-meta" class="card-subtitle">Sprint 14 &bull; Pure CSS</p>
+      </div>
+      <form method="dialog">
+        <button class="btn btn-ghost btn-icon btn-sm" aria-label="Close">&times;</button>
+      </form>
+    </div>
+    <div class="drawer-body">
+      <div class="dl-grid">
+        <div class="dl-row">
+          <span class="dl-term">Column</span>
+          <span id="drawer-task-col" class="dl-val">In Progress</span>
+        </div>
+        <div class="dl-row">
+          <span class="dl-term">Priority</span>
+          <span id="drawer-task-prio" class="dl-val">High</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="task-notes" class="label">Notes</label>
+        <textarea id="task-notes" class="textarea" placeholder="Add implementation notes..."></textarea>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <form method="dialog"><button class="btn">Close</button></form>
+      <form method="dialog"><button class="btn btn-primary">Save Task</button></form>
+    </div>
+  </dialog>
+
+  <script>
+    function openTask(title, col, prio) {
+      document.getElementById("drawer-task-title").textContent = title;
+      document.getElementById("drawer-task-col").textContent = col;
+      document.getElementById("drawer-task-prio").textContent = prio;
+      document.getElementById("task-drawer").showModal();
+    }
+
+    document.getElementById("tpl-theme-btn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

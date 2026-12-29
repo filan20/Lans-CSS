@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order #ORD-8421 | LansCSS Template</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lans.min.css" />
+</head>
+<body>
+  <div class="app">
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation" />
+    <label for="sidebar-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../favicon.svg" alt="LansCSS logo" width="32" height="32" />
+          <span>LansCSS</span>
+        </a>
+        <span class="badge badge-primary">v0.2</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <span class="sidebar-label">Templates</span>
+          <a href="../index.html" class="nav-link">&larr; Main Starter Docs</a>
+          <a href="./order-detail.html" class="nav-link active" aria-current="page">Order Detail</a>
+          <a href="./billing.html" class="nav-link">Billing &amp; Plans</a>
+          <a href="./users.html" class="nav-link">Users CRUD</a>
+          <a href="./kanban.html" class="nav-link">Kanban Board</a>
+          <a href="./analytics.html" class="nav-link">Analytics &amp; Audit</a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <label for="sidebar-toggle" class="menu-toggle" aria-label="Open menu">&#9776;</label>
+          <nav class="breadcrumb breadcrumb-chevron" aria-label="Breadcrumb">
+            <a href="../index.html">LansCSS</a>
+            <a href="./billing.html">Orders</a>
+            <span class="active" aria-current="page">#ORD-8421</span>
+          </nav>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="tpl-theme-btn" class="btn btn-sm">Toggle Theme</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Print Invoice</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div class="page-header-text">
+            <div class="row">
+              <h1>Order #ORD-8421</h1>
+              <span class="badge badge-success badge-dot">Paid</span>
+              <span class="badge badge-primary">In Transit</span>
+            </div>
+            <p class="page-subtitle">Placed on Dec 27, 2026 at 09:15 AM &bull; Express Courier (JKT-SGP)</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-soft-danger btn-sm">Refund Order</button>
+            <button type="button" class="btn btn-primary btn-sm btn-press">Mark Delivered</button>
+          </div>
+        </div>
+
+        <!-- Fulfillment Steps -->
+        <section class="card">
+          <div class="card-body">
+            <div class="steps">
+              <div class="step completed">
+                <span class="step-dot"></span>
+                <span class="step-label">Ordered</span>
+                <span class="step-desc">Dec 27, 09:15</span>
+              </div>
+              <div class="step completed">
+                <span class="step-dot"></span>
+                <span class="step-label">Packed</span>
+                <span class="step-desc">Dec 27, 13:40</span>
+              </div>
+              <div class="step active">
+                <span class="step-dot"></span>
+                <span class="step-label">In Transit</span>
+                <span class="step-desc">Est. Dec 30</span>
+              </div>
+              <div class="step">
+                <span class="step-dot"></span>
+                <span class="step-label">Delivered</span>
+                <span class="step-desc">Pending</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Items + Customer & Logistics Split -->
+        <section class="grid-main">
+          <div class="stack">
+            <div class="card">
+              <div class="card-header bordered">
+                <h2 class="card-title">Order Line Items (3)</h2>
+                <span class="text-xs font-mono text-muted">SKU Batch #44</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>SKU</th>
+                      <th class="text-right">Qty</th>
+                      <th class="text-right">Unit Price</th>
+                      <th class="text-right">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="font-semibold">Mechanical Keycap Set (Teal)</td>
+                      <td class="font-mono text-xs text-muted">KC-TL-01</td>
+                      <td class="text-right tabular-nums">2</td>
+                      <td class="text-right font-mono">$45.00</td>
+                      <td class="text-right font-mono font-semibold">$90.00</td>
+                    </tr>
+                    <tr>
+                      <td class="font-semibold">Aluminum Desk Mat (Warm Grey)</td>
+                      <td class="font-mono text-xs text-muted">DM-GR-09</td>
+                      <td class="text-right tabular-nums">1</td>
+                      <td class="text-right font-mono">$59.00</td>
+                      <td class="text-right font-mono font-semibold">$59.00</td>
+                    </tr>
+                    <tr>
+                      <td class="font-semibold">USB-C Coiled Cable</td>
+                      <td class="font-mono text-xs text-muted">CB-US-14</td>
+                      <td class="text-right tabular-nums">1</td>
+                      <td class="text-right font-mono">$28.00</td>
+                      <td class="text-right font-mono font-semibold">$28.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-footer">
+                <span class="text-xs text-muted">Shipping $12.00 &bull; Promo -$15.00</span>
+                <div class="metric-compare">
+                  <span class="metric-old">$189.00</span>
+                  <span class="metric-new" style="font-size: var(--lans-text-lg);">$174.00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header bordered">
+                <h2 class="card-title">Shipment Timeline</h2>
+                <span class="badge badge-info font-mono">TRK-992841</span>
+              </div>
+              <div class="card-body">
+                <div class="timeline">
+                  <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <span class="timeline-time">Dec 29, 07:10 AM</span>
+                    <div class="timeline-title">Arrived at regional sorting hub</div>
+                    <div class="timeline-desc">Cleared customs inspection and queued for final-mile courier.</div>
+                  </div>
+                  <div class="timeline-item">
+                    <span class="timeline-dot success"></span>
+                    <span class="timeline-time">Dec 27, 05:45 PM</span>
+                    <div class="timeline-title">Departed warehouse facility</div>
+                    <div class="timeline-desc">Handed over to Express Air Cargo (manifest #A-104).</div>
+                  </div>
+                  <div class="timeline-item">
+                    <span class="timeline-dot muted"></span>
+                    <span class="timeline-time">Dec 27, 09:15 AM</span>
+                    <div class="timeline-title">Payment confirmed</div>
+                    <div class="timeline-desc">Authorized $174.00 via Stripe (Visa •••• 4242).</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="stack">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Customer Summary</h3>
+              </div>
+              <div class="card-body stack">
+                <div class="row">
+                  <span class="avatar avatar-lg">NP</span>
+                  <div>
+                    <div class="font-semibold">Nadia Putri</div>
+                    <div class="text-xs text-muted">nadia@craft.co &bull; 8 orders</div>
+                  </div>
+                </div>
+                <div class="dl-grid">
+                  <div class="dl-row">
+                    <span class="dl-term">Shipping Address</span>
+                    <span class="dl-val">Jl. Kemang Raya No. 18, Jakarta Selatan</span>
+                  </div>
+                  <div class="dl-row">
+                    <span class="dl-term">Phone</span>
+                    <span class="dl-val font-mono">+62 812-3456-7890</span>
+                  </div>
+                  <div class="dl-row">
+                    <span class="dl-term">Delivery Note</span>
+                    <span class="dl-val">Leave with reception desk</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-success">
+              <div class="alert-content">
+                <span class="alert-title">Fraud check passed</span>
+                <span class="alert-desc">Risk score 4/100. CVV and billing ZIP verified.</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("tpl-theme-btn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+@layer components {
+  /* ==========================================================================
+     Tabular Numbers Helper
+     ========================================================================== */
+  .tabular-nums,
+  .stat-value,
+  .ring-value,
+  .gauge-value,
+  .digit-tile,
+  .metric-new,
+  .metric-old {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ==========================================================================
+     Circular Ring Progress (conic-gradient, Pure CSS)
+     Usage: <div class="ring" style="--value: 72"><span class="ring-value">72%</span></div>
+     ========================================================================== */
+  .ring {
+    --ring-size: 84px;
+    --ring-thickness: 8px;
+    --ring-color: var(--lans-primary);
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: var(--ring-size);
+    height: var(--ring-size);
+    border-radius: var(--lans-radius-full);
+    background: conic-gradient(
+      var(--ring-color) calc(var(--value, 0) * 1%),
+      var(--lans-surface-subtle) 0
+    );
+    flex-shrink: 0;
+  }
+
+  .ring::before {
+    content: "";
+    position: absolute;
+    inset: var(--ring-thickness);
+    border-radius: var(--lans-radius-full);
+    background-color: var(--lans-surface);
+  }
+
+  .ring-value {
+    position: relative;
+    z-index: 1;
+    font-size: var(--lans-text-sm);
+    font-weight: 700;
+    color: var(--lans-text);
+    line-height: 1;
+  }
+
+  .ring-sm {
+    --ring-size: 56px;
+    --ring-thickness: 6px;
+  }
+
+  .ring-sm .ring-value {
+    font-size: var(--lans-text-xs);
+  }
+
+  .ring-lg {
+    --ring-size: 112px;
+    --ring-thickness: 10px;
+  }
+
+  .ring-lg .ring-value {
+    font-size: var(--lans-text-lg);
+  }
+
+  .ring-success { --ring-color: var(--lans-success); }
+  .ring-warning { --ring-color: var(--lans-warning); }
+  .ring-danger { --ring-color: var(--lans-danger); }
+  .ring-info { --ring-color: var(--lans-info); }
+
+  /* ==========================================================================
+     Semicircular Gauge (180-deg Meter, Pure CSS)
+     Usage: <div class="gauge" style="--value: 68"><span class="gauge-value">68%</span></div>
+     ========================================================================== */
+  .gauge {
+    --gauge-size: 148px;
+    --gauge-thickness: 14px;
+    --gauge-color: var(--lans-primary);
+    position: relative;
+    width: var(--gauge-size);
+    height: calc(var(--gauge-size) / 2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+
+  .gauge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: var(--gauge-size);
+    height: var(--gauge-size);
+    border-radius: var(--lans-radius-full);
+    background: conic-gradient(
+      from 0.75turn,
+      var(--gauge-color) calc(var(--value, 0) * 0.5%),
+      var(--lans-surface-subtle) 0 50%,
+      transparent 0
+    );
+  }
+
+  .gauge::after {
+    content: "";
+    position: absolute;
+    top: var(--gauge-thickness);
+    left: var(--gauge-thickness);
+    width: calc(var(--gauge-size) - (var(--gauge-thickness) * 2));
+    height: calc(var(--gauge-size) - (var(--gauge-thickness) * 2));
+    border-radius: var(--lans-radius-full);
+    background-color: var(--lans-surface);
+  }
+
+  .gauge-value {
+    position: relative;
+    z-index: 1;
+    font-size: var(--lans-text-xl);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--lans-text);
+  }
+
+  .gauge-label {
+    position: relative;
+    z-index: 1;
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+    margin-top: 2px;
+  }
+
+  .gauge-success { --gauge-color: var(--lans-success); }
+  .gauge-warning { --gauge-color: var(--lans-warning); }
+  .gauge-danger { --gauge-color: var(--lans-danger); }
+  .gauge-info { --gauge-color: var(--lans-info); }
+
+  /* ==========================================================================
+     Mini Bar Chart (Pure CSS with --h per column)
+     ========================================================================== */
+  .mini-bars {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: var(--lans-space-2);
+    height: 112px;
+    padding-top: var(--lans-space-4);
+  }
+
+  .mini-bar-col {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+
+  .mini-bar-val {
+    font-size: 0.68rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--lans-text-muted);
+    line-height: 1;
+  }
+
+  .mini-bar {
+    width: 100%;
+    max-width: 34px;
+    height: var(--h, 40%);
+    min-height: 6px;
+    border-radius: var(--lans-radius-sm) var(--lans-radius-sm) 3px 3px;
+    background-color: var(--lans-surface-hover);
+    transition: height 320ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color var(--lans-transition), transform var(--lans-transition);
+  }
+
+  .mini-bar-col:hover .mini-bar {
+    background-color: color-mix(in srgb, var(--lans-primary) 55%, var(--lans-surface-hover));
+    transform: translateY(-2px);
+  }
+
+  .mini-bar.active,
+  .mini-bar-col:hover .mini-bar.active {
+    background-color: var(--lans-primary);
+  }
+
+  .mini-bar.success { background-color: var(--lans-success); }
+  .mini-bar.warning { background-color: var(--lans-warning); }
+  .mini-bar.danger { background-color: var(--lans-danger); }
+  .mini-bar.info { background-color: var(--lans-info); }
+
+  .mini-bar-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--lans-text-subtle);
+    line-height: 1;
+  }
+
+  /* ==========================================================================
+     Segmented Horizontal Meter Bar (Multi-series Quota / Storage)
+     ========================================================================== */
+  .meter-bar {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    gap: 3px;
+    border-radius: var(--lans-radius-full);
+    overflow: hidden;
+    background-color: var(--lans-surface-subtle);
+  }
+
+  .meter-seg {
+    height: 100%;
+    width: var(--w, 0%);
+    border-radius: 2px;
+    background-color: var(--lans-primary);
+    transition: width 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .meter-seg.secondary { background-color: var(--lans-secondary); }
+  .meter-seg.success { background-color: var(--lans-success); }
+  .meter-seg.warning { background-color: var(--lans-warning); }
+  .meter-seg.danger { background-color: var(--lans-danger); }
+  .meter-seg.info { background-color: var(--lans-info); }
+
+  /* ==========================================================================
+     Metric Comparison & Split-Flap / Odometer Digit Tiles
+     ========================================================================== */
+  .metric-compare {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--lans-space-2);
+  }
+
+  .metric-old {
+    font-size: var(--lans-text-md);
+    font-weight: 500;
+    color: var(--lans-text-subtle);
+    text-decoration: line-through;
+  }
+
+  .metric-new {
+    font-size: var(--lans-text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--lans-primary-text);
+  }
+
+  .digit-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .digit-tile {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-width: 34px;
+    height: 44px;
+    padding: 0 6px;
+    border-radius: var(--lans-radius-sm);
+    background-color: var(--lans-surface-subtle);
+    border: 1px solid var(--lans-border);
+    font-family: var(--lans-font-mono);
+    font-size: var(--lans-text-xl);
+    font-weight: 700;
+    color: var(--lans-text);
+    box-shadow: var(--lans-shadow-xs);
+  }
+
+  .digit-tile::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background-color: color-mix(in srgb, var(--lans-border-strong) 75%, transparent);
+    pointer-events: none;
+  }
+
+  .digit-tile-accent {
+    background-color: var(--lans-primary);
+    border-color: transparent;
+    color: var(--lans-on-accent);
+  }
+
+  .digit-tile-accent::after {
+    background-color: rgba(0, 0, 0, 0.16);
+  }
+
+  .digit-sep {
+    font-family: var(--lans-font-mono);
+    font-weight: 700;
+    color: var(--lans-text-subtle);
+    padding: 0 1px;
+  }
+
+  /* ==========================================================================
+     Compact Rating Pips / Score Indicator
+     ========================================================================== */
+  .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lans-space-2);
+  }
+
+  .rating-score {
+    font-size: var(--lans-text-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--lans-text);
+  }
+
+  .rating-pips {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .rating-pip {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background-color: var(--lans-surface-hover);
+  }
+
+  .rating-pip.filled {
+    background-color: var(--lans-warning);
+  }
+
+  .rating-pip.filled-primary {
+    background-color: var(--lans-primary);
+  }
+}

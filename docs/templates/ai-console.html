@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Console | LansCSS Template</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lans.min.css" />
+</head>
+<body>
+  <div class="app">
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation" />
+    <label for="sidebar-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand">
+          <img src="../favicon.svg" alt="LansCSS logo" width="32" height="32" />
+          <span>LansCSS AI</span>
+        </a>
+        <span class="badge badge-primary">Beta</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-group">
+          <span class="sidebar-label">Recent Sessions</span>
+          <a href="#session-1" class="nav-link active" aria-current="page">SQL Query Optimizer</a>
+          <a href="#session-2" class="nav-link">Release Notes Draft</a>
+          <a href="#session-3" class="nav-link">API Schema Review</a>
+        </div>
+        <div class="sidebar-group">
+          <span class="sidebar-label">Navigation</span>
+          <a href="../index.html" class="nav-link">&larr; Main Starter Docs</a>
+          <a href="./users.html" class="nav-link">Users CRUD</a>
+          <a href="./analytics.html" class="nav-link">Analytics &amp; Audit</a>
+          <a href="./billing.html" class="nav-link">Billing &amp; Plans</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="between mb-2 text-xs">
+          <span class="font-semibold">Token Budget</span>
+          <span class="text-muted tabular-nums">64%</span>
+        </div>
+        <div class="progress"><div class="progress-bar" style="width: 64%"></div></div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <label for="sidebar-toggle" class="menu-toggle" aria-label="Open menu">&#9776;</label>
+          <span class="topbar-title">AI Prompt Console</span>
+          <span class="badge badge-success badge-dot">Model Ready</span>
+        </div>
+        <div class="topbar-right">
+          <span class="kbd-group" title="Run shortcut"><kbd class="kbd">Ctrl</kbd><kbd class="kbd kbd-accent">Enter</kbd></span>
+          <button type="button" id="tpl-theme-btn" class="btn btn-sm">Toggle Theme</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="grid-main">
+          <!-- Left: Conversation & Live AI Thinking Showcase -->
+          <div class="stack">
+            <article class="card">
+              <div class="card-header bordered">
+                <div class="row">
+                  <span class="avatar avatar-info">U</span>
+                  <div>
+                    <div class="card-title">User Prompt</div>
+                    <div class="card-subtitle">Today, 10:42 AM</div>
+                  </div>
+                </div>
+                <span class="badge">24 tokens</span>
+              </div>
+              <div class="card-body">
+                <p class="text-sm">Summarize why CSS Cascade Layers (<code>@layer</code>) make pure CSS component libraries easier to customize in production dashboards.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header bordered">
+                <div class="row">
+                  <div class="loader-pulse" style="width: 28px; height: 28px;"><span></span></div>
+                  <div>
+                    <div class="card-title">Assistant Response</div>
+                    <div class="card-subtitle">Generated in 0.84s &bull; 148 tokens</div>
+                  </div>
+                </div>
+                <span class="badge badge-primary badge-dot">Grounded</span>
+              </div>
+              <div class="card-body prose">
+                <p>CSS Cascade Layers give library authors predictable specificity without forcing developers to fight with <code>!important</code>.</p>
+                <ul>
+                  <li><strong>Unlayered styles win:</strong> Any custom CSS written outside a layer automatically overrides layered library rules.</li>
+                  <li><strong>Clear internal order:</strong> Tokens, base rules, layouts, components and utilities stay strictly separated.</li>
+                  <li><strong>Zero runtime cost:</strong> Resolved natively by the browser engine with zero JavaScript overhead.</li>
+                </ul>
+                <blockquote>Tip: Pair <code>@layer</code> with CSS custom properties so teams can theme an entire dashboard in 3 lines of CSS.</blockquote>
+              </div>
+            </article>
+
+            <!-- Active AI Thinking Status Bar -->
+            <div class="card focus-frame">
+              <div class="card-body between flex-wrap">
+                <div class="row">
+                  <div class="loader-stream" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div>
+                    <div class="text-sm font-semibold">Synthesizing follow-up suggestions...</div>
+                    <div class="text-xs text-muted">Live pure CSS <code>.loader-stream</code> + <code>.focus-frame</code></div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="loader-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                  <span class="loader-cursor"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prompt Composer -->
+            <form class="card" onsubmit="event.preventDefault()">
+              <div class="card-body stack">
+                <textarea class="textarea" placeholder="Ask a follow-up question or paste SQL/CSS to analyze..."></textarea>
+                <div class="between flex-wrap">
+                  <div class="chip-group">
+                    <span class="chip chip-primary">Reasoning</span>
+                    <span class="chip">Code Mode</span>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-pill btn-shine btn-arrow">Run Prompt <span class="arrow">&rarr;</span></button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Model Parameters Panel -->
+          <aside class="stack">
+            <div class="card">
+              <div class="card-header bordered">
+                <h2 class="card-title">Model Controls</h2>
+                <span class="badge badge-patch">CONFIG</span>
+              </div>
+              <div class="card-body stack">
+                <div class="field">
+                  <label for="ai-model" class="label">Model</label>
+                  <select id="ai-model" class="select">
+                    <option selected>Lans-Pro 2.5</option>
+                    <option>Lans-Flash Fast</option>
+                    <option>Lans-Code Specialist</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <div class="between text-xs">
+                    <label for="ai-temp" class="label">Temperature</label>
+                    <span id="temp-val" class="font-mono font-semibold text-primary">0.4</span>
+                  </div>
+                  <input id="ai-temp" type="range" class="range" min="0" max="1" step="0.1" value="0.4" />
+                </div>
+
+                <div class="between">
+                  <span class="label">Top-K Candidates</span>
+                  <div class="stepper">
+                    <button type="button" id="k-dec" class="stepper-btn">&minus;</button>
+                    <span id="k-val" class="stepper-value">4</span>
+                    <button type="button" id="k-inc" class="stepper-btn stepper-btn-accent">+</button>
+                  </div>
+                </div>
+
+                <hr />
+
+                <label class="between">
+                  <div>
+                    <div class="text-sm font-semibold">Stream Output</div>
+                    <div class="text-xs text-muted">Render tokens progressively</div>
+                  </div>
+                  <input type="checkbox" class="switch" checked />
+                </label>
+
+                <label class="between">
+                  <div>
+                    <div class="text-sm font-semibold">Strict JSON Mode</div>
+                    <div class="text-xs text-muted">Enforce structured schema</div>
+                  </div>
+                  <input type="checkbox" class="switch" />
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Context Window</h3>
+              </div>
+              <div class="card-body flex items-center gap-4">
+                <div class="ring ring-sm" style="--value: 34"><span class="ring-value">34%</span></div>
+                <div class="text-xs text-muted">
+                  <div class="text-sm font-semibold" style="color: var(--lans-text);">43.2k / 128k</div>
+                  <div>Tokens used in active thread</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const temp = document.getElementById("ai-temp");
+    const tempVal = document.getElementById("temp-val");
+    temp.addEventListener("input", () => { tempVal.textContent = temp.value; });
+
+    let k = 4;
+    const kVal = document.getElementById("k-val");
+    document.getElementById("k-dec").addEventListener("click", () => { k = Math.max(1, k - 1); kVal.textContent = k; });
+    document.getElementById("k-inc").addEventListener("click", () => { k = Math.min(20, k + 1); kVal.textContent = k; });
+
+    document.getElementById("tpl-theme-btn").addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark" ||
+        (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+    });
+  </script>
+</body>
+</html>

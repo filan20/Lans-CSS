@@ -1,0 +1,296 @@
+@layer components {
+  /* ==========================================================================
+     Collection / List Group (.list — Materialize & Bulma inspired)
+     ========================================================================== */
+  .list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--lans-border);
+    border-radius: var(--lans-radius-lg);
+    background-color: var(--lans-surface);
+    overflow: hidden;
+  }
+
+  .card > .list {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .list-item {
+    display: flex;
+    align-items: center;
+    gap: var(--lans-space-3);
+    padding: 0.85rem var(--lans-space-4);
+    border-bottom: 1px solid var(--lans-border);
+    transition: background-color var(--lans-transition);
+  }
+
+  .list-item:last-child {
+    border-bottom: 0;
+  }
+
+  .list-hover .list-item:hover,
+  a.list-item:hover {
+    background-color: var(--lans-surface-subtle);
+  }
+
+  .list-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .list-title {
+    font-size: var(--lans-text-sm);
+    font-weight: 600;
+    color: var(--lans-text);
+  }
+
+  .list-sub {
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+    margin-top: 2px;
+  }
+
+  .list-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--lans-space-2);
+    flex-shrink: 0;
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-subtle);
+  }
+
+  /* ==========================================================================
+     Timeline / Audit Log (.timeline)
+     ========================================================================== */
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--lans-space-5);
+    padding-left: 1.75rem;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background-color: var(--lans-border);
+  }
+
+  .timeline-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -1.75rem;
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: var(--lans-radius-full);
+    background-color: var(--lans-primary);
+    border: 3px solid var(--lans-surface);
+    box-shadow: 0 0 0 1px var(--lans-border-strong);
+  }
+
+  .timeline-dot.success { background-color: var(--lans-success); }
+  .timeline-dot.warning { background-color: var(--lans-warning); }
+  .timeline-dot.danger { background-color: var(--lans-danger); }
+  .timeline-dot.info { background-color: var(--lans-info); }
+  .timeline-dot.muted { background-color: var(--lans-text-subtle); }
+
+  .timeline-time {
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--lans-text-subtle);
+  }
+
+  .timeline-title {
+    font-size: var(--lans-text-sm);
+    font-weight: 600;
+    color: var(--lans-text);
+  }
+
+  .timeline-desc {
+    font-size: var(--lans-text-xs);
+    color: var(--lans-text-muted);
+    line-height: 1.5;
+  }
+
+  /* ==========================================================================
+     Key-Value Detail Grid (.dl-grid)
+     ========================================================================== */
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: var(--lans-space-4);
+  }
+
+  .dl-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: var(--lans-space-3);
+    border-bottom: 1px solid var(--lans-border);
+  }
+
+  .dl-term {
+    font-size: var(--lans-text-xs);
+    font-weight: 500;
+    color: var(--lans-text-muted);
+  }
+
+  .dl-val {
+    font-size: var(--lans-text-sm);
+    font-weight: 600;
+    color: var(--lans-text);
+  }
+
+  /* ==========================================================================
+     Labeled Divider (.divider)
+     ========================================================================== */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: var(--lans-space-3);
+    width: 100%;
+    font-size: var(--lans-text-xs);
+    font-weight: 600;
+    color: var(--lans-text-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--lans-border);
+  }
+
+  /* ==========================================================================
+     Prose / Rich Content Wrapper (.prose — Bulma .content inspired)
+     ========================================================================== */
+  .prose {
+    font-size: var(--lans-text-sm);
+    line-height: 1.7;
+    color: var(--lans-text);
+  }
+
+  .prose > * + * {
+    margin-top: 0.9em;
+  }
+
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    margin-top: 1.4em;
+  }
+
+  .prose p {
+    color: var(--lans-text-muted);
+  }
+
+  .prose a {
+    color: var(--lans-primary-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose ul {
+    list-style: disc;
+    padding-left: 1.35rem;
+    color: var(--lans-text-muted);
+  }
+
+  .prose ol {
+    list-style: decimal;
+    padding-left: 1.35rem;
+    color: var(--lans-text-muted);
+  }
+
+  .prose li + li {
+    margin-top: 0.35em;
+  }
+
+  .prose blockquote {
+    padding: 0.75rem var(--lans-space-4);
+    border-left: 3px solid var(--lans-primary);
+    border-radius: 0 var(--lans-radius-md) var(--lans-radius-md) 0;
+    background-color: var(--lans-surface-subtle);
+    color: var(--lans-text);
+    font-style: italic;
+  }
+
+  /* ==========================================================================
+     Callout / Message Box (.callout — Bulma .message inspired)
+     ========================================================================== */
+  .callout {
+    border: 1px solid var(--lans-border);
+    border-radius: var(--lans-radius-lg);
+    background-color: var(--lans-surface);
+    overflow: hidden;
+  }
+
+  .callout-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lans-space-3);
+    padding: 0.65rem var(--lans-space-4);
+    font-size: var(--lans-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background-color: var(--lans-surface-subtle);
+    color: var(--lans-text);
+    border-bottom: 1px solid var(--lans-border);
+  }
+
+  .callout-body {
+    padding: var(--lans-space-4);
+    font-size: var(--lans-text-sm);
+    color: var(--lans-text-muted);
+    line-height: 1.55;
+  }
+
+  .callout-primary { border-color: var(--lans-primary-border); }
+  .callout-primary .callout-header {
+    background-color: var(--lans-primary-soft);
+    color: var(--lans-primary-text);
+    border-bottom-color: var(--lans-primary-border);
+  }
+
+  .callout-success { border-color: color-mix(in srgb, var(--lans-success) 30%, transparent); }
+  .callout-success .callout-header {
+    background-color: var(--lans-success-soft);
+    color: var(--lans-success-text);
+    border-bottom-color: color-mix(in srgb, var(--lans-success) 25%, transparent);
+  }
+
+  .callout-warning { border-color: color-mix(in srgb, var(--lans-warning) 32%, transparent); }
+  .callout-warning .callout-header {
+    background-color: var(--lans-warning-soft);
+    color: var(--lans-warning-text);
+    border-bottom-color: color-mix(in srgb, var(--lans-warning) 26%, transparent);
+  }
+
+  .callout-danger { border-color: color-mix(in srgb, var(--lans-danger) 30%, transparent); }
+  .callout-danger .callout-header {
+    background-color: var(--lans-danger-soft);
+    color: var(--lans-danger-text);
+    border-bottom-color: color-mix(in srgb, var(--lans-danger) 25%, transparent);
+  }
+
+  .callout-accent {
+    border-left: 4px solid var(--lans-primary);
+  }
+}
